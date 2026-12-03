@@ -61,11 +61,12 @@ const label = minutes => `${(Math.floor(minutes / 60) + 11) % 12 + 1}:${String(m
 
 test('the settings on the page are the launch values', () => {
   assert.deepEqual(launch, {
-    email: 'elitrovee@gmail.com', sentFrom: 'elitrove.github.io', baseZone: 'Europe/Bratislava', requestZone: 'America/Chicago', requestLabel: 'Central Time',
+    email: 'elitrovee@gmail.com', sentFrom: 'elitrove.github.io', baseZone: 'Europe/Bratislava', fallbackZone: 'America/Chicago',
     firstStart: 16 * 60, lastStart: 22 * 60 + 30, slotMinutes: 30, noticeHours: 18, weekdays: [1, 2, 3, 4, 5], weekdaysAhead: 10, earliestLocal: 7 * 60, blockedDates: [], fieldLimit: 80,
   })
   assert.equal(config.call.baseTimeZone, launch.baseZone)
-  assert.equal(config.call.requestTimeZone, launch.requestZone)
+  assert.equal(config.call.fallbackTimeZone, launch.fallbackZone)
+  assert.ok(!('requestTimeZone' in config.call) && !('requestZoneLabel' in config.call), 'the config still names a request zone')
 })
 
 test('the test year has 365 days in five stretches of 103, 14, 217, 7 and 24 days', () => {
@@ -229,14 +230,32 @@ test('zonedToUtc gives the instant of a base-zone wall time, and null for a time
   assert.ok([Date.parse('2027-10-31T00:30Z'), Date.parse('2027-10-31T01:30Z')].includes(S.zonedToUtc(2027, 10, 31, 2, 30, 'Europe/Bratislava')))
 })
 
-test('the visitor zone falls back to the request zone when it is missing or not usable', () => {
+test('the visitor zone falls back to the fallback zone only when it is missing or not usable', () => {
+  for (const zone of ZONES) assert.deepEqual(S.pickZone(zone, launch), { id: zone, known: true })
   assert.deepEqual(S.pickZone('America/Phoenix', launch), { id: 'America/Phoenix', known: true })
   for (const bad of [undefined, null, '', 'Not/AZone', 'Etc/Unknown', 42]) assert.deepEqual(S.pickZone(bad, launch), { id: 'America/Chicago', known: false }, String(bad))
 })
 
-test('zone names come from Intl, and the zone id stands in when Intl has none', async () => {
-  assert.equal(S.zoneName('America/Los_Angeles', Date.parse('2026-12-08T20:30Z')), 'Pacific Time')
-  assert.equal(S.zoneName('America/Chicago', Date.parse('2027-07-08T20:30Z')), 'Central Time')
+test('zone names come from Intl in plain words, then as the long name, and the zone id stands in when Intl has none', async () => {
+  const winter = Date.parse('2026-12-08T20:30Z')
+  const summer = Date.parse('2027-07-08T20:30Z')
+  assert.equal(S.zoneName('America/Los_Angeles', winter), 'Pacific Time')
+  assert.equal(S.zoneName('America/Chicago', summer), 'Central Time')
+  /* The same words in winter and in summer, so a request never says Standard or Daylight by mistake. */
+  const words = { 'America/New_York': 'Eastern Time', 'America/Chicago': 'Central Time', 'America/Denver': 'Mountain Time', 'America/Phoenix': 'Mountain Standard Time', 'America/Los_Angeles': 'Pacific Time', 'America/Anchorage': 'Alaska Time', 'Pacific/Honolulu': 'Hawaii-Aleutian Standard Time' }
+  for (const zone of ZONES) assert.deepEqual([S.zoneName(zone, winter), S.zoneName(zone, summer)], [words[zone], words[zone]], zone)
+  {
+    const real = Intl.DateTimeFormat
+    Intl.DateTimeFormat = function (locale, options) {
+      if (options && options.timeZoneName === 'longGeneric') throw new RangeError('no generic zone names here')
+      return new real(locale, options)
+    }
+    try {
+      const fresh = await freshImport('js/slots.js')
+      assert.equal(fresh.zoneName('America/Los_Angeles', winter), 'Pacific Standard Time')
+      assert.equal(fresh.zoneName('America/Los_Angeles', summer), 'Pacific Daylight Time')
+    } finally { Intl.DateTimeFormat = real }
+  }
   const real = Intl.DateTimeFormat
   Intl.DateTimeFormat = function (locale, options) {
     if (options && options.timeZoneName) throw new RangeError('no generic zone names here')
@@ -254,7 +273,7 @@ test('readSettings throws on a missing value, a wrong number and a zone Intl doe
   assert.throws(() => settingsWith({ noticeHours: 'soon' }), /Call setting/)
   assert.throws(() => settingsWith({ firstStart: 'noon' }), /Call setting/)
   assert.throws(() => settingsWith({ baseTz: 'Not/AZone' }), RangeError)
-  assert.throws(() => settingsWith({ requestTz: 'Not/AZone' }), RangeError)
+  assert.throws(() => settingsWith({ fallbackTz: 'Not/AZone' }), RangeError)
 })
 
 test('formatters are built once and reused', async () => {

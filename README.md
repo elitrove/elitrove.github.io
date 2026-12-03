@@ -88,9 +88,9 @@ In `site.config.json` under `call`. The build writes them as `data-` attributes 
 | `earliestLocal` | 07:00 | Nothing earlier than this in the visitor's own time |
 | `blockedDates` | empty | Base-zone dates like `2026-12-24` |
 | `fieldLimit` | 80 | Cut for each typed value |
-| `requestTimeZone`, `requestZoneLabel` | America/Chicago, Central Time | Part of the request text contract. Do not change |
+| `fallbackTimeZone` | America/Chicago | Used only when the visitor's time zone cannot be read. The page then says in words which zone the times are in |
 
-`requestTimeZone`, `requestZoneLabel`, `site.label` and the contract words in `js/slots.js` are a contract with the tools that read call requests, outside this repository. Changing one of them breaks that contract.
+`site.label` and the contract words in `js/slots.js` are a contract with the tools that read call requests, outside this repository. Changing one of them breaks that contract. The format is in "The request text" below.
 
 The site address is `site.url`, in one place. The email is `contact.email`.
 
@@ -132,12 +132,12 @@ Run the first after every change. Run the second after a change to `js/`, to `sr
 | File | What it checks |
 |---|---|
 | `tests/slots.test.mjs` | Slot rules for every day from 2026-12-01 to 2027-11-30 in seven US zones, the clock-change weeks of 2027, Arizona and Hawaii, notice, blocked dates, the 28-day limit |
-| `tests/request.test.mjs` | The request text byte for byte, the mail link, the Instagram text, typed values, a 24-hour clock from `Intl`, where the contract words live |
+| `tests/request.test.mjs` | The request text byte for byte in seven US zones at four moments of the year, the unknown-zone fallback, the Ref line of every offered slot, the mail link, the Instagram text, typed values, a 24-hour clock from `Intl`, an `Intl` without zone words, where the contract words live |
 | `tests/pages.test.mjs` | Built files equal a fresh build, head, structure, anchors, links, no outside address, no storage or window calls, the call slip markup, size budgets |
 | `tests/switches.test.mjs` | An OFF switch leaves no markup and no CSS. Each switch built ON with test values, and ON with an empty value stops the build |
 | `tests/style.test.mjs` | Colors are tokens only, every pair of the DESIGN.md contrast tables computed again from the built tokens, no italic, shadow or odd radius |
 | `tests/voice.test.mjs` | Blocked phrases, any dollar amount that is not in the approved offer wording, em-dash and exclamation mark, US places, the country words, the fixed strings, the call tool named once |
-| `tests/browser/call-flow.mjs` | Taps and typing on a phone inside Instagram and on a desktop: the lists, the request line, copy with every kind of clipboard, the mail link the browser follows, a slot that is gone at send time or when it is tapped, start errors, tap sizes, contrast, layout shift. Also: `/#call` and `/#contact` open in place with no scroll animation, and with a reader's own wider text spacing no pick label runs over its button and focus stays clear of the header |
+| `tests/browser/call-flow.mjs` | Taps and typing on a phone inside Instagram and on a desktop: the lists, the request line, copy with every kind of clipboard, the mail link the browser follows, a slot that is gone at send time or when it is tapped, start errors, tap sizes, contrast, layout shift. A visitor in Los Angeles, New York and Denver sees only their own time on the page, in the copied text and in the mail, and a long zone name (Hawaii) fits at 320 px. Also: `/#call` and `/#contact` open in place with no scroll animation, and with a reader's own wider text spacing no pick label runs over its button and focus stays clear of the header |
 
 `tests/rules.mjs` holds the rules that every build must keep, also a build with a switch ON. `tests/helpers.mjs` reads the built files. The browser checks write their step files, stubs and reports to `.out/call-flow/`. The page has no test hook: stubs come in through `--init`.
 
@@ -145,11 +145,45 @@ A test that fails on a blocked phrase or on the request text is not to be "fixed
 
 The test files are public and are served with the site. So they hold nothing that must stay off the site: `tests/rules.mjs` builds one blocked word from the operator name in the config, and it lists the dollar amounts a page may show (`AMOUNTS_ALLOWED`), not the ones it may not. A new approved amount is added there with Šimon's yes.
 
-Size budget of the two scripts: 7,000 bytes gzip together, and they use 6,986. Comments count. A new feature in `js/` needs a cut somewhere else.
+Size budget of the two scripts: 7,000 bytes gzip together, and they use 6,995. Comments count. A new feature in `js/` needs a cut somewhere else.
 
 ## Icons and share image
 
 `python tools/make-assets.py` draws `favicon.ico`, the PNG icons and `og/elitrove-share-v1.jpg` from the gem polygons and the font files. Run it only when the gem, the fonts or `share.line` change. A changed share image gets a new file name (`-v2`) and `site.shareImage` in the config is set to it. `icon.svg` is kept by hand.
+
+## The request text
+
+Changed 2026-12-03 on Simon's request: the visitor sees only their own time. Before that the request line was in Central Time with a `My time:` line under it.
+
+Every date, time and zone name in a request is the visitor's own. The zone name comes from `Intl` (`timeZoneName: "longGeneric"`, for example Pacific Time, then `"long"`, then the zone id). A request that is copied or mailed always ends with the `Ref (UTC):` line, and the tools that read requests take the exact moment from it. Example for a visitor in America/Los_Angeles and the slot `2026-12-08T20:30Z`:
+
+```
+Subject: Call request: Tue, Dec 8, 12:30 PM Pacific Time
+
+Hi Elitrove, I'd like to book a call.
+
+Time: Tuesday, December 8 at 12:30 PM Pacific Time (America/Los_Angeles)
+Name: Dan
+Business: Dan's Roofing
+Reach me at: reply to this email
+
+Sent from elitrove.github.io
+Ref (UTC): 2026-12-08T20:30Z
+```
+
+The Instagram text, which is all that "Copy my request" copies, is two lines:
+
+```
+Call request: Tue, Dec 8, 12:30 PM Pacific Time
+Ref (UTC): 2026-12-08T20:30Z
+```
+
+- No page, script, copy string or test may show a visitor another zone than their own. No Central Time, no `My time:` line, no European clock time.
+- Only when the visitor's zone cannot be read are the times in `call.fallbackTimeZone`, and `#call-zone` says so.
+- The slot rules did not change: the window is still defined in `call.baseTimeZone`. That zone is never shown.
+- `buildRequest` throws for a moment that is not on a full minute, so the Ref line is never a rounded time.
+- A request typed by hand has only the request line. Three texts send a visitor there: `call.ig.already` ("reply with the line above"), `call.ig.copyfail` ("type the line by hand") and `call.email.opened` ("email the request line yourself"). Nobody is asked to type the Ref line. The tools then read the moment from the date, the time and the zone words on that line. Those words are what `Intl` gave: Pacific Time, Mountain Standard Time, and for a visitor abroad a name like United Kingdom Time or a form like GMT+00:00.
+- A change to this format ships only when the tools that read requests already read the new format.
 
 ## Call request DOM
 
@@ -178,7 +212,7 @@ div#call-stage.slip.call-stage              data-js is set by the script: "on", 
       h3#call-send-h
       div#call-text.request-text data-empty="true"
         div#call-line.request-line
-        div#call-mytime.request-mytime
+        div#call-ref.request-ref
       p#call-line-hint.hint                 holds call.slip.empty at load
       p#call-already.note-box
       p.send-lead
@@ -202,8 +236,8 @@ The three status paragraphs are empty in the HTML. There is no `role="alert"` an
 |---|---|---|
 | `#call-days` | `button.pick type="button" aria-pressed="true|false"` holding two `span` with one space between them: weekday, then date | First day pressed at start. The day buttons are built again only when a time is no longer open: asked at every time tap and at both send taps. After a time tap on such a list, focus goes to the first day button, because the tapped button is gone |
 | `#call-times` | `button.pick type="button" aria-pressed="true|false"` with the time as text | None pressed at start. Built again on every day tap, from the clock of that moment |
-| `#call-line` | four `span.nb` joined by single spaces: `Call request:`, the date with its comma, the time, `Central Time` | The text content is the contract line, byte for byte |
-| `#call-mytime` | plain text, the `My time:` line | |
+| `#call-line` | four `span.nb` joined by single spaces: `Call request:`, the date with its comma, the time, the visitor's zone in words | The text content is the request line, byte for byte. The last span may wrap inside itself when the zone name is wider than the line |
+| `#call-ref` | plain text, the `Ref (UTC):` line | Small and muted. It is copied with the line |
 | `#call-text` | set `data-empty="false"` when filled, `"true"` when cleared | Starts the fade of the two lines |
 | `#call-zone`, `#call-line-hint`, status paragraphs, `#call-name-error` | `textContent` from the messages | |
 | `#call-box` and its `label` | remove `hidden`, set `value` | Only the Instagram text. Shown when the clipboard is missing or says no. It then has focus with its text selected, also when the old copy command worked |
@@ -216,15 +250,15 @@ The three status paragraphs are empty in the HTML. There is no `role="alert"` an
 
 ### Data attributes on `#call-request`
 
-`data-email`, `data-sent-from`, `data-base-tz`, `data-first-start`, `data-last-start`, `data-slot-minutes`, `data-request-tz`, `data-request-tz-label`, `data-notice-hours`, `data-weekdays` (comma list), `data-weekdays-ahead`, `data-earliest-local`, `data-blocked-dates` (comma list, may be empty), `data-field-limit`.
+`data-email`, `data-sent-from`, `data-base-tz`, `data-first-start`, `data-last-start`, `data-slot-minutes`, `data-fallback-tz`, `data-notice-hours`, `data-weekdays` (comma list), `data-weekdays-ahead`, `data-earliest-local`, `data-blocked-dates` (comma list, may be empty), `data-field-limit`.
 
 ### Messages in `#call-messages`
 
 A JSON object. The keys are the copy keys:
 
-`call.time.zone` (holds `{zone}`), `call.time.zone.fallback`, `call.slip.empty`, `call.slip.why`, `call.status.day` (holds `{day}` and `{count}`), `call.status.day.one` (`{day}`), `call.status.day.none` (`{day}`), `call.status.time` (`{when}`), `call.stale`, `call.ig.copied`, `call.ig.copyfail`, `call.ig.needtime`, `call.email.needtime`, `call.email.needname`, `call.email.opened`, `call.email.addrcopied`, `call.email.addrfail`, `call.email.help`.
+`call.time.zone` (holds `{zone}`), `call.time.zone.fallback` (`{zone}`), `call.slip.empty`, `call.slip.why`, `call.status.day` (holds `{day}` and `{count}`), `call.status.day.one` (`{day}`), `call.status.day.none` (`{day}`), `call.status.time` (`{when}`), `call.stale`, `call.ig.copied`, `call.ig.copyfail`, `call.ig.needtime`, `call.email.needtime`, `call.email.needname`, `call.email.opened`, `call.email.addrcopied`, `call.email.addrfail`, `call.email.help`.
 
-`{zone}` is the zone name, for example Pacific Time. `{day}` is weekday, month and day. `{count}` is a number. `{when}` is the long form in the visitor's zone, for example Tuesday, December 8 at 12:30 PM.
+`{zone}` is the name of the zone the times are shown in, for example Pacific Time. No copy string names a zone itself. `{day}` is weekday, month and day. `{count}` is a number. `{when}` is the long form in that same zone, for example Tuesday, December 8 at 12:30 PM. Only `call.time.zone` says "your time": every other message is also shown when the zone could not be read, and must be true then.
 
 ### Styles that depend on the script
 

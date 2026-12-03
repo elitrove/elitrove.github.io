@@ -19,12 +19,13 @@ mkdirSync(OUT, { recursive: true })
 
 const TEXT = messages(read('index.html'))
 const NO_PICK = 'mailto:elitrovee@gmail.com?subject=Call%20request%3A%20time%20not%20picked'
-const LINE = 'Call request: Tue, Dec 8, 2:30 PM Central Time'
-const MY_TIME = 'My time: Tuesday, December 8 at 12:30 PM (America/Los_Angeles)'
-const INSTAGRAM_TEXT = `${LINE}\n${MY_TIME}`
+/* The visitor sees only their own time. The default zone of these checks is America/Los_Angeles. */
+const LINE = 'Call request: Tue, Dec 8, 12:30 PM Pacific Time'
+const REF = 'Ref (UTC): 2026-12-08T20:30Z'
+const INSTAGRAM_TEXT = `${LINE}\n${REF}`
 const CONTRACT = [
-  `Subject: ${LINE}`, '', "Hi Elitrove, I'd like to book a call.", '', 'Time: Tuesday, December 8 at 2:30 PM Central Time', MY_TIME,
-  'Name: Dan', "Business: Dan's Roofing", 'Reach me at: reply to this email', '', 'Sent from elitrove.github.io', 'Ref (UTC): 2026-12-08T20:30Z',
+  `Subject: ${LINE}`, '', "Hi Elitrove, I'd like to book a call.", '', 'Time: Tuesday, December 8 at 12:30 PM Pacific Time (America/Los_Angeles)',
+  'Name: Dan', "Business: Dan's Roofing", 'Reach me at: reply to this email', '', 'Sent from elitrove.github.io', REF,
 ].join('\n')
 const asBlock = href => { const mail = parseMailto(href); return `Subject: ${mail.subject}\n\n${mail.body}` }
 
@@ -84,7 +85,7 @@ const SNAP = `(() => {
     fallback: shown($('call-fallback')), picker: shown($('call-request')),
     days: picks('call-days'), times: picks('call-times'), pickTags: [...document.querySelectorAll('.pick')].every(b => b.tagName === 'BUTTON' && b.type === 'button' && /^(true|false)$/.test(b.getAttribute('aria-pressed'))),
     zone: $('call-zone').textContent, pick: $('call-pick-status').textContent, ig: $('call-ig-status').textContent, email: $('call-email-status').textContent,
-    line: $('call-line').textContent, parts: [...$('call-line').children].map(span => span.className + '|' + span.textContent), mytime: $('call-mytime').textContent,
+    line: $('call-line').textContent, parts: [...$('call-line').children].map(span => span.className + '|' + span.textContent), ref: $('call-ref').textContent,
     empty: $('call-text').getAttribute('data-empty'), hint: $('call-line-hint').textContent,
     box: { shown: shown(box), label: shown(document.querySelector('label[for="call-box"]')), value: box.value, font: parseFloat(getComputedStyle(box).fontSize), selected: box.value.slice(box.selectionStart, box.selectionEnd), readOnly: box.readOnly },
     mailto: $('call-mailto').getAttribute('href'),
@@ -98,6 +99,19 @@ const SNAP = `(() => {
   }
 })()`
 const snap = as => ({ eval: SNAP, as })
+/* Everything a visitor can read or send: the text on screen, the whole live document, the text
+   box, the mail link and what went to the clipboard. Plus the request line against its box. */
+const SEEN = `(() => {
+  const $ = id => document.getElementById(id)
+  const line = $('call-line').getBoundingClientRect()
+  return {
+    text: document.body.innerText, html: document.documentElement.outerHTML, box: $('call-box').value,
+    mail: decodeURIComponent($('call-mailto').getAttribute('href')), copied: (window.__copied || []).map(entry => entry.text).join('\\n'),
+    spill: [...$('call-line').children].filter(span => { const box = span.getBoundingClientRect(); return box.left < line.left - 0.5 || box.right > line.right + 0.5 }).map(span => span.textContent),
+    lineHeight: Math.round(line.height), rows: Math.round(line.height / parseFloat(getComputedStyle($('call-line')).lineHeight)),
+    refFont: parseFloat(getComputedStyle($('call-ref')).fontSize), lineFont: parseFloat(getComputedStyle($('call-line')).fontSize),
+  }
+})()`
 const run = (code, as = 'run') => ({ eval: `(() => { ${code}; return true })()`, as })
 /* Sizes of the pick buttons and the gaps between neighbors (check 38). */
 const PICK_SIZES = `(() => { const out = { minWidth: 999, minHeight: 999, minGap: 999, count: 0 }; for (const id of ['call-days', 'call-times']) { const boxes = [...document.getElementById(id).children].map(b => b.getBoundingClientRect()); boxes.forEach((a, i) => { out.count++; out.minWidth = Math.min(out.minWidth, a.width); out.minHeight = Math.min(out.minHeight, a.height); boxes.forEach((b, j) => { if (i === j) return; const sameRow = Math.abs(a.top - b.top) < 2; const gap = sameRow ? Math.max(b.left - a.right, a.left - b.right) : (Math.abs(a.left - b.left) < 2 ? Math.max(b.top - a.bottom, a.top - b.bottom) : 999); if (gap >= 0) out.minGap = Math.min(out.minGap, gap) }) }) } return out })()`
@@ -143,7 +157,7 @@ describe('the call request in a browser', { concurrency: 4 }, () => {
     assert.deepEqual(s.times, ['7:00 AM', '7:30 AM', '8:00 AM', '8:30 AM', '9:00 AM', '9:30 AM', '10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM', '12:00 PM', '12:30 PM', '1:00 PM', '1:30 PM'])
     assert.ok(s.pickTags, 'a pick is not a button with type and aria-pressed')
     assert.equal(s.zone, 'Times are shown in your time (Pacific Time).')
-    assert.deepEqual([s.line, s.mytime, s.empty, s.hint], ['', '', 'true', TEXT['call.slip.empty']])
+    assert.deepEqual([s.line, s.ref, s.empty, s.hint], ['', '', 'true', TEXT['call.slip.empty']])
     assert.deepEqual([s.pick, s.ig, s.email], ['', '', ''])
     assert.deepEqual(s.routes, ['route-ig', 'route-email'], 'inside the app the Instagram route comes first')
     assert.deepEqual([s.help, s.nofit, s.already, s.lead, s.statusOutside], [true, true, true, true, true])
@@ -167,18 +181,19 @@ describe('the call request in a browser', { concurrency: 4 }, () => {
     assert.equal(day.pick, 'Thursday, December 10: 14 times. Pick a time.')
     assert.deepEqual([day.focusIn, day.focusText], ['call-days', 'Thu Dec 10'], 'focus must stay on the day button')
     assert.deepEqual([day.line, day.empty], ['', 'true'])
-    assert.equal(time.line, 'Call request: Thu, Dec 10, 2:30 PM Central Time')
-    assert.deepEqual(time.parts, ['nb|Call request:', 'nb|Thu, Dec 10,', 'nb|2:30 PM', 'nb|Central Time'])
-    assert.equal(time.mytime, 'My time: Thursday, December 10 at 12:30 PM (America/Los_Angeles)')
-    assert.equal(time.pick, 'Selected: Thursday, December 10 at 12:30 PM your time. Your request line is ready below.')
-    assert.deepEqual([time.empty, time.hint], ['false', TEXT['call.slip.why']])
+    assert.equal(time.line, 'Call request: Thu, Dec 10, 12:30 PM Pacific Time')
+    assert.deepEqual(time.parts, ['nb|Call request:', 'nb|Thu, Dec 10,', 'nb|12:30 PM', 'nb|Pacific Time'])
+    assert.equal(time.ref, 'Ref (UTC): 2026-12-10T20:30Z')
+    assert.equal(time.pick, 'Selected: Thursday, December 10 at 12:30 PM. Your request line is ready below.')
+    assert.deepEqual([time.empty, time.hint], ['false', 'The small code above tells us the exact moment.'])
+    assert.equal(TEXT['call.slip.why'], time.hint)
     assert.deepEqual(pressed(time.times), ['12:30 PM *'])
     assert.deepEqual(pressed(time.days), ['Thu Dec 10 *'])
     assert.deepEqual([time.focusIn, time.focusText], ['call-times', '12:30 PM'], 'focus must stay on the time button')
     assert.equal(time.mailto, NO_PICK, 'a time without a name must keep the no-script address')
-    assert.deepEqual([back.line, back.mytime, back.empty, back.hint, pressed(back.times).length], ['', '', 'true', TEXT['call.slip.empty'], 0])
+    assert.deepEqual([back.line, back.ref, back.empty, back.hint, pressed(back.times).length], ['', '', 'true', TEXT['call.slip.empty'], 0])
     assert.equal(back.pick, 'Tuesday, December 8: 14 times. Pick a time.')
-    assert.deepEqual([picked.line, picked.mytime], [LINE, MY_TIME])
+    assert.deepEqual([picked.line, picked.ref], [LINE, REF])
     assert.equal(report.at.scrolled, 0, 'a time tap scrolled the page')
   })
 
@@ -203,7 +218,7 @@ describe('the call request in a browser', { concurrency: 4 }, () => {
       assert.deepEqual([failed.box.shown, failed.box.label, failed.box.value, failed.box.selected, failed.focus], [true, true, INSTAGRAM_TEXT, INSTAGRAM_TEXT, 'call-box'])
       assert.ok(failed.box.font >= 16, `text box font ${failed.box.font}`)
       assert.equal(failed.ig, TEXT['call.ig.copyfail'])
-      assert.deepEqual([other.ig, other.box.shown, other.box.value], ['', true, 'Call request: Tue, Dec 8, 2:00 PM Central Time\nMy time: Tuesday, December 8 at 12:00 PM (America/Los_Angeles)'])
+      assert.deepEqual([other.ig, other.box.shown, other.box.value], ['', true, 'Call request: Tue, Dec 8, 12:00 PM Pacific Time\nRef (UTC): 2026-12-08T20:00Z'])
       assert.deepEqual([address.email, address.selection, address.focus], [TEXT['call.email.addrfail'], 'elitrovee@gmail.com', 'call-copy-email'])
       assert.equal(address.box.value, other.box.value, 'the address must never go into the text box')
       assert.deepEqual([day.box.shown, day.box.label, day.box.value, day.ig, day.email], [false, false, '', '', ''])
@@ -262,8 +277,8 @@ describe('the call request in a browser', { concurrency: 4 }, () => {
       assert.deepEqual([state.mailto, state.email], [NO_PICK, ''])
     }
     assert.deepEqual([typed.name.invalid, typed.name.error, typed.name.errorShown], [null, '', false], 'the error must clear once a name is typed')
-    assert.equal(parseMailto(typed.mailto).body.split('\n')[4], 'Name: D')
-    assert.equal(parseMailto(autofill.mailto).body.split('\n')[4], 'Name: D', 'no event was fired, so the address is still the old one')
+    assert.equal(parseMailto(typed.mailto).body.split('\n')[3], 'Name: D')
+    assert.equal(parseMailto(autofill.mailto).body.split('\n')[3], 'Name: D', 'no event was fired, so the address is still the old one')
     assert.equal(mailed.email, TEXT['call.email.opened'])
     assert.equal(asBlock(mailed.mailto), CONTRACT)
     /* The browser may write an apostrophe as %27 when it follows the link. The decoded request is what counts. */
@@ -282,11 +297,12 @@ describe('the call request in a browser', { concurrency: 4 }, () => {
     })
     const { copy, ready, mail } = report.at
     clean(report)
-    assert.deepEqual([copy.copied, copy.box.shown, copy.line, copy.mytime, copy.empty], [[], false, '', '', 'true'])
+    assert.deepEqual([copy.copied, copy.box.shown, copy.line, copy.ref, copy.empty], [[], false, '', '', 'true'])
     assert.deepEqual([copy.pick, copy.ig, copy.email], [TEXT['call.stale'], TEXT['call.stale'], ''])
     assert.deepEqual([pressed(copy.days), pressed(copy.times), copy.times[0], copy.times.length], [['Tue Dec 8 *'], [], '7:30 AM', 13])
     assert.deepEqual([copy.mailto, copy.focus], [NO_PICK, 'call-copy'])
-    assert.equal(parseMailto(ready.mailto).subject, 'Call request: Tue, Dec 8, 9:30 AM Central Time')
+    assert.equal(parseMailto(ready.mailto).subject, 'Call request: Tue, Dec 8, 7:30 AM Pacific Time')
+    assert.equal(parseMailto(ready.mailto).body.split('\n').at(-1), 'Ref (UTC): 2026-12-08T15:30Z')
     assert.deepEqual([mail.pick, mail.email, mail.ig, mail.mailto, mail.line], [TEXT['call.stale'], TEXT['call.stale'], '', NO_PICK, ''])
     assert.deepEqual([pressed(mail.days), pressed(mail.times), mail.times[0], mail.focus], [['Tue Dec 8 *'], [], '8:00 AM', 'call-mailto'])
   })
@@ -300,15 +316,15 @@ describe('the call request in a browser', { concurrency: 4 }, () => {
     })
     const { fresh, tap, next, later, copy } = report.at
     clean(report)
-    assert.equal(parseMailto(fresh.mailto).subject, 'Call request: Tue, Dec 8, 10:00 AM Central Time')
+    assert.equal(parseMailto(fresh.mailto).subject, 'Call request: Tue, Dec 8, 8:00 AM Pacific Time')
     /* 7:00 AM is now under 18 hours away. The tap shows no request, and the older pick is cleared too. */
-    assert.deepEqual([tap.line, tap.mytime, tap.empty, tap.hint, tap.mailto], ['', '', 'true', TEXT['call.slip.empty'], NO_PICK])
+    assert.deepEqual([tap.line, tap.ref, tap.empty, tap.hint, tap.mailto], ['', '', 'true', TEXT['call.slip.empty'], NO_PICK])
     assert.deepEqual([tap.pick, tap.ig, tap.email, tap.js], [TEXT['call.stale'], '', '', 'on'], 'the message goes to the picker status only')
     assert.deepEqual([pressed(tap.days), pressed(tap.times), tap.times[0], tap.times.length], [['Tue Dec 8 *'], [], '7:30 AM', 13])
     assert.deepEqual([tap.focusIn, tap.focusText], ['call-days', 'Tue Dec 8'], 'the tapped button is gone, so focus goes to the first day')
-    assert.deepEqual([next.line, parseMailto(next.mailto).subject, pressed(next.times)], ['Call request: Tue, Dec 8, 9:30 AM Central Time', 'Call request: Tue, Dec 8, 9:30 AM Central Time', ['7:30 AM *']])
+    assert.deepEqual([next.line, next.ref, parseMailto(next.mailto).subject, pressed(next.times)], ['Call request: Tue, Dec 8, 7:30 AM Pacific Time', 'Ref (UTC): 2026-12-08T15:30Z', 'Call request: Tue, Dec 8, 7:30 AM Pacific Time', ['7:30 AM *']])
     /* A day later every time on the screen is in the past. A tap never shows a request for one of them. */
-    assert.deepEqual([later.line, later.mytime, later.mailto, later.pick, later.js], ['', '', NO_PICK, TEXT['call.stale'], 'on'])
+    assert.deepEqual([later.line, later.ref, later.mailto, later.pick, later.js], ['', '', NO_PICK, TEXT['call.stale'], 'on'])
     assert.deepEqual([later.days[0], pressed(later.times).length], ['Thu Dec 10 *', 0])
     assert.deepEqual([copy.copied, copy.ig], [[], TEXT['call.ig.needtime']])
   })
@@ -349,9 +365,15 @@ describe('the call request in a browser', { concurrency: 4 }, () => {
       const report = await browse(`real-${device}`, { device, ua, init: [], steps: [{ click: DAY(2) }, { click: TIME(3) }, snap('picked'), { click: '#call-copy' }, { wait: 400 }, snap('copied'), { type: ['#call-name', 'Dan'] }, { type: ['#call-business', "Dan's Roofing"] }, { click: '#call-mailto' }, { wait: 400 }, snap('mailed')] })
       const { picked, copied, mailed } = report.at
       clean(report, { navigations: 1 })
-      const instagram = `${picked.line}\n${picked.mytime}`
-      assert.match(picked.line, /^Call request: (Mon|Tue|Wed|Thu|Fri), [A-Z][a-z]{2} [1-9]\d?, (1[0-2]|[1-9]):[03]0 (AM|PM) Central Time$/)
-      assert.match(picked.mytime, /^My time: (Mon|Tues|Wednes|Thurs|Fri)day, [A-Z][a-z]+ [1-9]\d? at (1[0-2]|[1-9]):[03]0 (AM|PM) \(America\/Los_Angeles\)$/)
+      const instagram = `${picked.line}\n${picked.ref}`
+      assert.match(picked.line, /^Call request: (Mon|Tue|Wed|Thu|Fri), [A-Z][a-z]{2} [1-9]\d?, (1[0-2]|[1-9]):[03]0 (AM|PM) Pacific Time$/)
+      assert.match(picked.ref, /^Ref \(UTC\): \d{4}-\d\d-\d\dT\d\d:[03]0Z$/)
+      /* The line is the tapped day and the tapped time, and the Ref line is that same moment. */
+      const [tappedDay, tappedTime] = [pressed(picked.days)[0], pressed(picked.times)[0]].map(text => text.slice(0, -2))
+      assert.equal(picked.line, `Call request: ${tappedDay.replace(' ', ', ')}, ${tappedTime} Pacific Time`)
+      const moment = Date.parse(picked.ref.slice(11).replace('Z', ':00Z'))
+      const own = options => new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', ...options }).format(moment).replace(/[\u202F\u00A0]/g, ' ')
+      assert.equal(picked.line, `Call request: ${own({ weekday: 'short', month: 'short', day: 'numeric' })}, ${own({ hour: 'numeric', minute: '2-digit', hour12: true })} Pacific Time`, 'the Ref line and the request line name two moments')
       /* Headless Chrome may allow the clipboard or refuse it. Both ends are fine, a silent one is not. */
       if (copied.ig === TEXT['call.ig.copied']) assert.ok(!copied.box.shown || copied.box.value === instagram)
       else assert.deepEqual([copied.ig, copied.box.shown, copied.box.value, copied.focus], [TEXT['call.ig.copyfail'], true, instagram, 'call-box'])
@@ -361,11 +383,12 @@ describe('the call request in a browser', { concurrency: 4 }, () => {
       assert.equal(mail.to, 'elitrovee@gmail.com')
       assert.equal(mail.subject, picked.line)
       const lines = mail.body.split('\n')
-      assert.equal(lines.length, 10)
-      assert.deepEqual([lines[0], lines[1], lines[3], lines[4], lines[5], lines[6], lines[7], lines[8]], ["Hi Elitrove, I'd like to book a call.", '', picked.mytime, 'Name: Dan', "Business: Dan's Roofing", 'Reach me at: reply to this email', '', 'Sent from elitrove.github.io'])
-      assert.match(lines[2], /^Time: (Mon|Tues|Wednes|Thurs|Fri)day, [A-Z][a-z]+ [1-9]\d? at (1[0-2]|[1-9]):[03]0 (AM|PM) Central Time$/)
-      assert.match(lines[9], /^Ref \(UTC\): \d{4}-\d\d-\d\dT\d\d:[03]0Z$/)
-      const slot = Date.parse(lines[9].slice(11).replace('Z', ':00Z'))
+      assert.equal(lines.length, 9)
+      assert.deepEqual([lines[0], lines[1], lines[3], lines[4], lines[5], lines[6], lines[7], lines[8]], ["Hi Elitrove, I'd like to book a call.", '', 'Name: Dan', "Business: Dan's Roofing", 'Reach me at: reply to this email', '', 'Sent from elitrove.github.io', picked.ref])
+      assert.match(lines[2], /^Time: (Mon|Tues|Wednes|Thurs|Fri)day, [A-Z][a-z]+ [1-9]\d? at (1[0-2]|[1-9]):[03]0 (AM|PM) Pacific Time \(America\/Los_Angeles\)$/)
+      assert.equal(lines[2], `Time: ${own({ weekday: 'long', month: 'long', day: 'numeric' })} at ${tappedTime} Pacific Time (America/Los_Angeles)`)
+      assert.ok(!/Central|My time/.test(mail.subject + mail.body + instagram))
+      const slot = moment
       assert.ok(slot - before >= 18 * 3600000 && slot - before < 30 * 24 * 3600000, 'the picked slot must be at least 18 hours and at most 28 days away')
       const base = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Bratislava', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(slot)
       assert.ok(base >= '16:00' && base <= '22:30', `the slot starts at ${base} base time`)
@@ -373,20 +396,23 @@ describe('the call request in a browser', { concurrency: 4 }, () => {
     })
   }
 
-  test('a desktop browser in another zone: the visitor zone is in the request, Central Time stays', async () => {
+  test('a desktop browser in Arizona: the whole request is in that zone, with its own zone words', async () => {
     const report = await browse('desktop-phoenix', { device: 'desktop', ua: null, tz: 'America/Phoenix', steps: [snap('start'), { click: TIME(12) }, { type: ['#call-name', 'Dan'] }, snap('picked')] })
     clean(report)
     assert.equal(report.at.start.zone, 'Times are shown in your time (Mountain Standard Time).')
     assert.deepEqual([report.at.start.times[0], report.at.start.times.at(-1)], ['8:00 AM', '2:30 PM'])
-    assert.deepEqual([report.at.picked.line, report.at.picked.mytime], [LINE, 'My time: Tuesday, December 8 at 1:30 PM (America/Phoenix)'])
-    assert.equal(asBlock(report.at.picked.mailto), CONTRACT.replace(MY_TIME, 'My time: Tuesday, December 8 at 1:30 PM (America/Phoenix)').replace("Business: Dan's Roofing", 'Business: not given'))
+    assert.deepEqual([report.at.picked.line, report.at.picked.ref], ['Call request: Tue, Dec 8, 1:30 PM Mountain Standard Time', REF])
+    assert.equal(asBlock(report.at.picked.mailto), [
+      'Subject: Call request: Tue, Dec 8, 1:30 PM Mountain Standard Time', '', "Hi Elitrove, I'd like to book a call.", '', 'Time: Tuesday, December 8 at 1:30 PM Mountain Standard Time (America/Phoenix)',
+      'Name: Dan', 'Business: not given', 'Reach me at: reply to this email', '', 'Sent from elitrove.github.io', REF,
+    ].join('\n'))
   })
 
   test('the keyboard: Enter and Space press a pick, Tab goes on in page order', async () => {
     const report = await browse('keyboard', { device: 'desktop', ua: null, steps: [run(`document.querySelector('${DAY(2)}').focus()`), { press: 'Enter' }, snap('day'), run(`document.querySelector('${TIME(3)}').focus()`), { press: 'Space' }, snap('time'), { press: 'Tab' }, snap('tab'), run(`document.querySelector('${TIME(14)}').focus()`), { press: 'Tab' }, snap('after')] })
     clean(report)
     assert.deepEqual(pressed(report.at.day.days), ['Wed Dec 9 *'])
-    assert.deepEqual([pressed(report.at.time.times), report.at.time.line], [['8:00 AM *'], 'Call request: Wed, Dec 9, 10:00 AM Central Time'])
+    assert.deepEqual([pressed(report.at.time.times), report.at.time.line], [['8:00 AM *'], 'Call request: Wed, Dec 9, 8:00 AM Pacific Time'])
     assert.deepEqual([report.at.tab.focusIn, report.at.tab.focusText], ['call-times', '8:30 AM'])
     assert.equal(report.at.after.focus, 'call-name', 'after the times the first route follows, on desktop the email route')
   })
@@ -395,9 +421,65 @@ describe('the call request in a browser', { concurrency: 4 }, () => {
     const init = `(() => { const Real = Intl.DateTimeFormat; Intl.DateTimeFormat = function (locale, options) { return arguments.length ? new Real(locale, options) : { resolvedOptions: () => ({}) } } })();`
     const report = await browse('zone-unknown', { init: [CLOCK, CLIPBOARD.works, init], steps: [snap('start'), { click: TIME(12) }, snap('picked')] })
     clean(report)
-    assert.deepEqual([report.at.start.js, report.at.start.zone], ['on', TEXT['call.time.zone.fallback']])
+    assert.deepEqual([report.at.start.js, report.at.start.zone], ['on', 'We could not read your time zone. Times are shown in Central Time.'])
+    assert.equal(TEXT['call.time.zone.fallback'], 'We could not read your time zone. Times are shown in {zone}.')
     assert.deepEqual([report.at.start.times[0], report.at.start.times.at(-1)], ['9:00 AM', '3:30 PM'])
-    assert.deepEqual([report.at.picked.line, report.at.picked.mytime], [LINE, 'My time: Tuesday, December 8 at 2:30 PM (America/Chicago)'])
+    assert.deepEqual([report.at.picked.line, report.at.picked.ref], ['Call request: Tue, Dec 8, 2:30 PM Central Time', REF])
+    assert.equal(report.at.picked.pick, 'Selected: Tuesday, December 8 at 2:30 PM. Your request line is ready below.')
+  })
+
+  /* The owner's rule of 2026-12-03: the visitor sees only their own time. Each row: the zone, the
+     zone words, the first and the last time of the day, the time of the slot 2026-12-08T20:30Z. */
+  for (const [tz, words, first, last, time] of [['America/Los_Angeles', 'Pacific Time', '7:00 AM', '1:30 PM', '12:30 PM'], ['America/New_York', 'Eastern Time', '10:00 AM', '4:30 PM', '3:30 PM'], ['America/Denver', 'Mountain Time', '8:00 AM', '2:30 PM', '1:30 PM']]) {
+    test(`a visitor in ${tz} sees only their own time: no "Central Time" and no "My time" on the page, in the copied text or in the mail`, async () => {
+      const name = `own-time-${tz.split('/')[1]}`
+      const report = await browse(name, { tz, steps: [snap('start'), { eval: SEEN, as: 'before' }, { click: TIME(12) }, { type: ['#call-name', 'Dan'] }, { type: ['#call-business', "Dan's Roofing"] }, snap('picked'), { click: '#call-copy' }, { wait: 200 }, { eval: SEEN, as: 'seen' }, snap('copied'), { shot: path.join(OUT, `${name}.png`) }, { click: '#call-mailto' }, { wait: 300 }, snap('mailed')] })
+      const { start, before, picked, seen, copied, mailed } = report.at
+      clean(report, { navigations: 1 })
+      const line = `Call request: Tue, Dec 8, ${time} ${words}`
+      const block = [`Subject: ${line}`, '', "Hi Elitrove, I'd like to book a call.", '', `Time: Tuesday, December 8 at ${time} ${words} (${tz})`, 'Name: Dan', "Business: Dan's Roofing", 'Reach me at: reply to this email', '', 'Sent from elitrove.github.io', REF].join('\n')
+      assert.equal(start.zone, `Times are shown in your time (${words}).`)
+      assert.deepEqual([start.times[0], start.times.at(-1), start.times.length], [first, last, 14])
+      assert.deepEqual([picked.line, picked.ref, pressed(picked.times)], [line, REF, [`${time} *`]])
+      assert.deepEqual(picked.parts, ['nb|Call request:', 'nb|Tue, Dec 8,', `nb|${time}`, `nb|${words}`])
+      assert.equal(picked.pick, `Selected: Tuesday, December 8 at ${time}. Your request line is ready below.`)
+      assert.equal(picked.hint, 'The small code above tells us the exact moment.')
+      assert.deepEqual(copied.copied, [{ text: `${line}\n${REF}`, inTap: true }])
+      assert.equal(asBlock(mailed.mailto), block)
+      assert.deepEqual(report.externalNavigations.map(entry => asBlock(entry.url)), [block])
+      /* Nothing a visitor can read or send names another zone, before a pick or after it. */
+      for (const [state, all] of [['before a pick', before], ['with a request', seen]]) {
+        for (const [where, text] of Object.entries({ 'the text on screen': all.text, 'the live document': all.html, 'the text box': all.box, 'the mail link': all.mail, 'the copied text': all.copied })) {
+          assert.ok(!/Central Time|My time|Central European|Bratislava time/i.test(text), `${tz}, ${state}: ${where} names a time that is not the visitor's`)
+        }
+        assert.ok(!/Central|Chicago|Bratislava|Europe\/|\b(1[6-9]|2[0-2]):[03]0\b/.test(all.text + all.box + all.copied), `${tz}, ${state}: the screen shows a zone or a clock of ours`)
+      }
+      assert.ok(!/Central|Chicago|Bratislava|Europe\//.test(seen.mail.replace('Ref (UTC): 2026-12-08T20:30Z', '')), 'the mail names a zone of ours')
+      assert.equal((seen.text.match(/Pacific Time|Eastern Time|Mountain Time|Central Time|Alaska Time/g) || []).filter(found => found !== words).length, 0, 'the screen names a second zone')
+      assert.ok(seen.text.includes(line.replace('Call request: ', '')) && seen.text.includes(REF))
+      assert.deepEqual(seen.spill, [], 'a part of the request line runs over its box')
+      assert.ok(seen.refFont < seen.lineFont, 'the Ref line is smaller than the request line')
+      assert.equal(report.audit.horizontalOverflow, null)
+      assert.ok(report.audit.vitals.cls <= 0.02, `layout shift ${report.audit.vitals.cls}`)
+    })
+  }
+
+  test('a long zone name (Hawaii) at 320 px: it wraps inside the slip, nothing runs over, the Ref line is the same moment', async () => {
+    const report = await browse('own-time-honolulu', { device: 'small', tz: 'Pacific/Honolulu', steps: [snap('start'), { click: TIME(8) }, { type: ['#call-name', 'Dan'] }, snap('picked'), { eval: SEEN, as: 'seen' }, { shot: path.join(OUT, 'own-time-honolulu.png') }] })
+    const { start, picked, seen } = report.at
+    clean(report)
+    assert.deepEqual([start.times[0], start.times.at(-1), start.times.length], ['7:00 AM', '11:30 AM', 10])
+    /* Chrome's zone data says "Hawaii-Aleutian Standard Time" today. Both forms are that zone in words. */
+    assert.match(picked.line, /^Call request: Tue, Dec 8, 10:30 AM Hawaii-Aleutian (Standard )?Time$/)
+    assert.equal(start.zone, `Times are shown in your time (${picked.line.split('AM ')[1]}).`)
+    assert.equal(picked.ref, REF)
+    const mail = parseMailto(picked.mailto)
+    assert.equal(mail.subject, picked.line)
+    assert.match(mail.body.split('\n')[2], /^Time: Tuesday, December 8 at 10:30 AM Hawaii-Aleutian (Standard )?Time \(Pacific\/Honolulu\)$/)
+    assert.equal(mail.body.split('\n').at(-1), REF)
+    assert.deepEqual(seen.spill, [], 'a part of the request line runs over its box')
+    assert.ok(!/Central Time|My time/.test(seen.text + seen.html + seen.mail))
+    assert.equal(report.audit.horizontalOverflow, null, 'sideways scroll')
   })
 
   test('Intl throws at start: the no-script block, data-js="failed", one console error, no reserve (check 36)', async () => {

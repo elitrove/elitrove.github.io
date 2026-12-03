@@ -39,7 +39,7 @@ function start() {
     const pickStatus = need('call-pick-status')
     const textBlock = need('call-text')
     const line = need('call-line')
-    const myTime = need('call-mytime')
+    const refLine = need('call-ref')
     const hint = need('call-line-hint')
     const copyButton = need('call-copy')
     const igStatus = need('call-ig-status')
@@ -122,7 +122,7 @@ function start() {
       picked = null
       copyRun++
       line.replaceChildren()
-      myTime.textContent = ''
+      refLine.textContent = ''
       textBlock.setAttribute('data-empty', 'true')
       hint.textContent = message('call.slip.empty')
       say(igStatus, '')
@@ -177,7 +177,7 @@ function start() {
       press(timeList, index)
       line.replaceChildren()
       spans(line, made.parts, 'nb')
-      myTime.textContent = made.myTime
+      refLine.textContent = made.ref
       textBlock.setAttribute('data-empty', 'false')
       hint.textContent = message('call.slip.why')
       say(igStatus, '')
@@ -243,7 +243,7 @@ function start() {
       })
     }))
 
-    need('call-zone').textContent = zone.known ? message('call.time.zone', { zone: zoneName(zone.id, days[0].slots[0].at) }) : message('call.time.zone.fallback')
+    need('call-zone').textContent = message(zone.known ? 'call.time.zone' : 'call.time.zone.fallback', { zone: zoneName(zone.id, days[0].slots[0].at) })
     drawDays()
     clearPick()
 

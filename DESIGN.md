@@ -393,8 +393,8 @@ Anatomy, top to bottom:
 }
 ```
 
-   Empty, it is two blank ruled lines with a hint under them, like a form nobody has filled in yet. When a time is picked the line is written on the rules: `Call request: Tue, Dec 8, 2:30 PM Central Time`. The rules run the full width of the slip, so they read as lines to write on and not as a link underline. On a 390 px phone the line takes two lines of text, at 320 px three.
-5. Under it, the `My time:` line in Inter 400 `--fs-body`, then a hint in `--text-muted`, then the note box "Already chatting with us?", so "the line above" in it is the written line.
+   Empty, it is two blank ruled lines with a hint under them, like a form nobody has filled in yet. When a time is picked the line is written on the rules in the visitor's own time: `Call request: Tue, Dec 8, 12:30 PM Pacific Time`. The rules run the full width of the slip, so they read as lines to write on and not as a link underline. On a 390 px phone the line takes two lines of text, at 320 px three. A long zone name (Hawaii-Aleutian Standard Time) wraps inside itself and adds a line. Changed 2026-12-03 on Simon's request: the visitor sees only their own time.
+5. Under it, the `Ref (UTC):` line in Inter 400 `--fs-small` and `--text-muted`, in a box as tall as one line of body text, then a hint in `--text-muted`, then the note box "Already chatting with us?", so "the line above" in it is the written line.
 6. One line that says to send it one way (`.send-lead`), then two routes, each a plain block with an Inter 600 title. Stacked on phones. Side by side when the slip itself is at least 34rem wide (`container-type: inline-size` on the slip, stacked where container queries are missing).
 7. Foot: a 1 px `--line` divider, then two paragraphs in `--fs-small` and `--text` (the request note with the confirm line, then the store-nothing line) and the Privacy link.
 
@@ -407,7 +407,7 @@ All motion sits inside `@media (prefers-reduced-motion: no-preference)`. With re
 | What | Motion | Time |
 |---|---|---|
 | Buttons and picks | `background-color` and `border-color` ease, and the 1 px press | 120 ms |
-| The request line when a time is picked | The line and the `My time:` line fade in and rise 0.25em, the second 60 ms after the first. This is the one planned moment on the page | 180 ms |
+| The request line when a time is picked | The line and the `Ref (UTC):` line fade in and rise 0.25em, the second 60 ms after the first. This is the one planned moment on the page | 180 ms |
 | Anchor jumps | `scroll-behavior: smooth` | browser default |
 
 Only `opacity`, `transform`, `background-color` and `border-color` change. Nothing runs longer than 200 ms. No hover lift on sheets, no reveal on scroll, no parallax, no autoplay, no cross-page transition.

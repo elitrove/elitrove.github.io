@@ -90,7 +90,7 @@ test('no template tag, placeholder or stray curly bracket is left in a page', ()
   assert.deepEqual(Object.keys(filled), MESSAGE_KEYS)
   for (const [key, text] of Object.entries(filled)) {
     const names = [...text.matchAll(/\{(\w+)\}/g)].map(match => match[1])
-    const allowed = { 'call.time.zone': ['zone'], 'call.status.day': ['day', 'count'], 'call.status.day.one': ['day'], 'call.status.day.none': ['day'], 'call.status.time': ['when'] }[key] || []
+    const allowed = { 'call.time.zone': ['zone'], 'call.time.zone.fallback': ['zone'], 'call.status.day': ['day', 'count'], 'call.status.day.one': ['day'], 'call.status.day.none': ['day'], 'call.status.time': ['when'] }[key] || []
     assert.deepEqual(names.sort(), [...allowed].sort(), `message ${key}`)
     assert.ok(!/[{}]/.test(text.replace(/\{\w+\}/g, '')), `message ${key} holds a stray bracket`)
   }
@@ -398,7 +398,7 @@ test('the picker markup: three empty status lines, no alert, the status line out
   for (const match of statuses) assert.equal(match[2], '', 'a status line is not empty in the HTML')
   for (const page of PAGES) assert.ok(!/role="alert"|aria-live/.test(html[page]), `${page}: an alert or aria-live`)
   for (const group of ['call-day-group', 'call-time-group']) assert.ok(!inner(home, group).includes('call-pick-status'), `the status line is inside ${group}`)
-  for (const id of ['call-days', 'call-times', 'call-line', 'call-mytime', 'call-name-error']) assert.equal(inner(home, id), '', `#${id} is not empty in the HTML`)
+  for (const id of ['call-days', 'call-times', 'call-line', 'call-ref', 'call-name-error']) assert.equal(inner(home, id), '', `#${id} is not empty in the HTML`)
   assert.equal(tagById(home, 'call-text').attrs['data-empty'], 'true')
   assert.equal(textOf(inner(home, 'call-line-hint')), copy['call.slip.empty'])
   assert.equal(textOf(inner(home, 'call-nofit')), 'No time fits? Send CALL to @elitrove and we will find a time.')
@@ -438,20 +438,34 @@ test('the fields: no form, visible labels, no placeholder, the text box read-onl
   assert.equal(tagById(home, 'call-mailto').attrs.href, `mailto:${EMAIL}?subject=Call%20request%3A%20time%20not%20picked`)
 })
 
+test('no built page names a zone of ours: no "Central Time", no "My time", no request zone', () => {
+  /* The visitor sees only their own time. The zone words come from the browser at run time, so
+     the served files hold none. The one zone id that is not the visitor's is the fallback zone
+     and the base zone, both in data attributes the script reads. */
+  for (const page of PAGES) {
+    assert.ok(!/Central Time|My time|Central European|Bratislava time|Slovak time/i.test(html[page]), `${page} names a zone that is not the visitor's`)
+    assert.ok(!/request-tz|requestTz|call-mytime|request-mytime/.test(html[page]), `${page} still holds markup of the old request line`)
+  }
+  assert.ok(!/Central|Eastern|Pacific|Mountain/.test(home.replace(/<style[\s\S]*?<\/style>/g, '')), 'the home page prints zone words')
+  assert.equal((home.match(/America\/Chicago/g) || []).length, 1, 'the fallback zone is named once, in its data attribute')
+  assert.equal(tagById(home, 'call-request').attrs['data-fallback-tz'], 'America/Chicago')
+  assert.equal(tagById(home, 'call-ref').attrs.class, 'request-ref')
+})
+
 test('#call-request carries every call setting with the launch value, and the scripts have none of their own', () => {
   assert.deepEqual(callData(home), {
     email: 'elitrovee@gmail.com', sentFrom: 'elitrove.github.io', baseTz: 'Europe/Bratislava', firstStart: '16:00', lastStart: '22:30', slotMinutes: '30',
-    requestTz: 'America/Chicago', requestTzLabel: 'Central Time', noticeHours: '18', weekdays: '1,2,3,4,5', weekdaysAhead: '10', earliestLocal: '07:00', blockedDates: '', fieldLimit: '80',
+    fallbackTz: 'America/Chicago', noticeHours: '18', weekdays: '1,2,3,4,5', weekdaysAhead: '10', earliestLocal: '07:00', blockedDates: '', fieldLimit: '80',
   })
   const call = config.call
   assert.deepEqual(callData(home), {
     email: EMAIL, sentFrom: config.site.label, baseTz: call.baseTimeZone, firstStart: call.firstStart, lastStart: call.lastStart, slotMinutes: String(call.slotMinutes),
-    requestTz: call.requestTimeZone, requestTzLabel: call.requestZoneLabel, noticeHours: String(call.noticeHours), weekdays: call.weekdays.join(','), weekdaysAhead: String(call.weekdaysAhead),
+    fallbackTz: call.fallbackTimeZone, noticeHours: String(call.noticeHours), weekdays: call.weekdays.join(','), weekdaysAhead: String(call.weekdaysAhead),
     earliestLocal: call.earliestLocal, blockedDates: call.blockedDates.join(','), fieldLimit: String(call.fieldLimit),
   })
   for (const script of SCRIPTS) {
     const source = read(script)
-    for (const value of [EMAIL, EMAIL.split('@')[0], config.site.label, call.baseTimeZone, call.requestTimeZone, call.requestZoneLabel, call.firstStart, call.lastStart, call.earliestLocal, call.tool, 'America/', 'Europe/', 'ig.me', 'instagram.com']) {
+    for (const value of [EMAIL, EMAIL.split('@')[0], config.site.label, call.baseTimeZone, call.fallbackTimeZone, 'Central', 'My time', call.firstStart, call.lastStart, call.earliestLocal, call.tool, 'America/', 'Europe/', 'ig.me', 'instagram.com']) {
       assert.ok(!source.includes(value), `${script} holds the setting "${value}"`)
     }
     assert.ok(!/\b(1[0-2]|[1-9]):[0-5]\d\s?(AM|PM)\b/.test(source), `${script} holds a clock time`)

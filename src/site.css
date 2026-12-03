@@ -206,7 +206,11 @@ a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text
    with a hyphen (the build wraps those, see keepTogether in tools/build.mjs). */
 .nb{white-space:nowrap}
 .request-line .nb{display:inline-block}
-.request-mytime{min-block-size:1.55em;margin-block-start:var(--s-2)}
+/* The zone name is the last part and may be long (Hawaii-Aleutian Standard Time). It stays in one
+   piece while it fits on a line of its own, and wraps inside itself only when it is wider than that. */
+.request-line .nb:last-child{white-space:normal}
+/* The Ref line. Its box keeps the height of one line of body text, so the slip is as tall as before. */
+.request-ref{min-block-size:calc(var(--fs-body)*1.55);margin-block-start:var(--s-2);font-size:var(--fs-small);line-height:1.5;color:var(--text-muted)}
 .request-text+.hint{margin-block-start:var(--s-2)}
 .note-box{margin-block-start:var(--s-4);padding:var(--s-3) var(--s-4);border-radius:var(--r-s);background:var(--note-bg)}
 .send-lead{margin-block:var(--s-5) var(--s-4)}
@@ -324,8 +328,8 @@ input[aria-invalid="true"]{border:2px solid var(--text)}
   html{scroll-behavior:var(--scroll);animation:scroll-on 0s 1s forwards}
   @keyframes scroll-on{to{--scroll:smooth}}
   .btn,.pick{transition:background-color .12s ease,border-color .12s ease,transform .12s ease}
-  .request-text[data-empty="false"] .nb,.request-text[data-empty="false"] .request-mytime{animation:rise .18s ease both}
-  .request-text[data-empty="false"] .request-mytime{animation-delay:.06s}
+  .request-text[data-empty="false"] .nb,.request-text[data-empty="false"] .request-ref{animation:rise .18s ease both}
+  .request-text[data-empty="false"] .request-ref{animation-delay:.06s}
   @keyframes rise{from{opacity:0;transform:translateY(.25em)}}
 }
 @media (forced-colors: active){

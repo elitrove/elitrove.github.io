@@ -93,13 +93,13 @@ test('the script messages are the ones of COPY.md 4.4', () => {
   const messages = JSON.parse(/<script id="call-messages" type="application\/json">([\s\S]*?)<\/script>/.exec(html['index.html'])[1])
   assert.deepEqual(messages, {
     'call.time.zone': 'Times are shown in your time ({zone}).',
-    'call.time.zone.fallback': 'We could not read your time zone. Times are shown in Central Time.',
+    'call.time.zone.fallback': 'We could not read your time zone. Times are shown in {zone}.',
     'call.slip.empty': 'Pick a day and a time. Your request line shows here.',
-    'call.slip.why': 'The line says Central Time so we read every request the same way. Your own time is right under it.',
+    'call.slip.why': 'The small code above tells us the exact moment.',
     'call.status.day': '{day}: {count} times. Pick a time.',
     'call.status.day.one': '{day}: 1 time. Pick a time.',
     'call.status.day.none': 'No times left on {day}. Pick another day.',
-    'call.status.time': 'Selected: {when} your time. Your request line is ready below.',
+    'call.status.time': 'Selected: {when}. Your request line is ready below.',
     'call.stale': 'That time is no longer open. Pick another time.',
     'call.ig.copied': 'Copied. Now go to our Instagram chat, paste it and tap Send. Close this page to get back there, or tap Open our Instagram chat.',
     'call.ig.copyfail': 'Copy did not work here. The text below is selected. Press and hold it to copy, or type the line by hand.',
@@ -111,6 +111,13 @@ test('the script messages are the ones of COPY.md 4.4', () => {
     'call.email.addrfail': 'Copy did not work here. The address is elitrovee@gmail.com.',
     'call.email.help': 'Email app not opening? Tap the three dots at the top of this screen, then open this page in your browser and try again.',
   })
-  /* The zone words in the messages are the ones of the request line. */
-  assert.ok(messages['call.time.zone.fallback'].includes(config.call.requestZoneLabel) && messages['call.slip.why'].includes(config.call.requestZoneLabel))
+  /* The visitor sees only their own time: no message names a zone. The script fills {zone} with
+     the words of the zone the times are shown in. */
+  for (const [key, text] of Object.entries(messages)) assert.ok(!/Central|Eastern|Pacific|Mountain|My time|\bour time|Simon/i.test(text), `${key} names a zone or our time: ${text}`)
+  assert.ok(messages['call.time.zone'].includes('{zone}') && messages['call.time.zone.fallback'].includes('{zone}'))
+  /* Every message but call.time.zone also shows when the zone could not be read and the times are
+     in the fallback zone. So none of them may call a time "your time". */
+  for (const [key, text] of Object.entries(messages)) if (key !== 'call.time.zone') assert.ok(!/your (own )?time(?! zone)/i.test(text), `${key} says "your time", which is not true in the fallback: ${text}`)
+  /* The hint sits under the Ref line, so it points up. */
+  assert.ok(/\babove\b/.test(messages['call.slip.why']) && !/\bunder\b|\bbelow\b/.test(messages['call.slip.why']))
 })

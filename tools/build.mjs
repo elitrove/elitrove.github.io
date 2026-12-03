@@ -289,7 +289,7 @@ function checkConfig(config, strings) {
     return value
   }
   for (const dotted of ['site.url', 'site.label', 'site.name', 'site.shareImage', 'contact.email', 'contact.instagramChat', 'contact.instagramProfile', 'operator.name',
-    'call.tool', 'call.baseTimeZone', 'call.firstStart', 'call.lastStart', 'call.slotMinutes', 'call.requestTimeZone', 'call.requestZoneLabel',
+    'call.tool', 'call.baseTimeZone', 'call.firstStart', 'call.lastStart', 'call.slotMinutes', 'call.fallbackTimeZone',
     'call.noticeHours', 'call.weekdays', 'call.weekdaysAhead', 'call.earliestLocal', 'call.fieldLimit']) need(dotted, 'The site cannot be built without it.')
   if (!/^https:\/\/[^/]+$/.test(config.site.url)) fail('site.config.json: "site.url" must look like https://example.com with no slash at the end.')
   if (!Array.isArray(config.call.blockedDates)) fail('site.config.json: "call.blockedDates" must be a list, empty or with dates like 2026-12-24.')

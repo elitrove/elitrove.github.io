@@ -8,7 +8,6 @@ export const REQUEST_PREFIX = 'Call request:'
 export const NO_PICK_SUBJECT = 'Call request: time not picked'
 export const GREETING = "Hi Elitrove, I'd like to book a call."
 export const LABEL_TIME = 'Time:'
-export const LABEL_MY_TIME = 'My time:'
 export const LABEL_NAME = 'Name:'
 export const LABEL_BUSINESS = 'Business:'
 export const BUSINESS_EMPTY = 'not given'
@@ -30,6 +29,7 @@ const FORMATS = {
   time: { hour: 'numeric', minute: '2-digit', hour12: true },
   wall: { hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' },
   zone: { timeZoneName: 'longGeneric' },
+  zoneLong: { timeZoneName: 'long' },
 }
 const SHAPES = {
   short: /^[A-Za-z]{3}, [A-Za-z]{3,4} [1-9][0-9]?$/,
@@ -91,8 +91,7 @@ export function readSettings(data) {
     email: text('email'),
     sentFrom: text('sentFrom'),
     baseZone: text('baseTz'),
-    requestZone: text('requestTz'),
-    requestLabel: text('requestTzLabel'),
+    fallbackZone: text('fallbackTz'),
     firstStart: number('firstStart'),
     lastStart: number('lastStart'),
     slotMinutes: number('slotMinutes', 1),
@@ -104,25 +103,26 @@ export function readSettings(data) {
     fieldLimit: number('fieldLimit'),
   }
   formatter(settings.baseZone, 'wall')
-  formatter(settings.requestZone, 'wall')
+  formatter(settings.fallbackZone, 'wall')
   return settings
 }
 
-/* Missing or not usable: the request zone stands in. */
+/* Missing or not usable: the fallback zone stands in. */
 export function pickZone(candidate, settings) {
   try {
     if (candidate && formatter(candidate, 'wall')) return { id: candidate, known: true }
   } catch { /* not usable */ }
-  return { id: settings.requestZone, known: false }
+  return { id: settings.fallbackZone, known: false }
 }
 
 /* The zone in words, or its id. */
 export function zoneName(timeZone, at) {
-  try {
-    return plain(formatter(timeZone, 'zone').formatToParts(at).find(piece => piece.type === 'timeZoneName').value) || timeZone
-  } catch {
-    return timeZone
+  for (const kind of ['zone', 'zoneLong']) {
+    try {
+      return plain(formatter(timeZone, kind).formatToParts(at).find(piece => piece.type === 'timeZoneName').value) || timeZone
+    } catch { /* not usable */ }
   }
+  return timeZone
 }
 
 /* The day buttons with their times (SPEC 6.5). A start on an offered base-zone date is open
@@ -173,34 +173,33 @@ export const noPickMailto = email => `mailto:${email}?subject=${encodeURICompone
 
 export const fill = (text, values) => text.replace(/\{(\w+)\}/g, (whole, name) => (name in values ? values[name] : whole))
 
-/* The request text (SPEC 6.7) of the slot `at` for a visitor in `timeZone`. parts is the
+/* The request text (SPEC 6.7) of the slot `at`, all in the visitor's `timeZone`. parts is the
    subject in four pieces. instagram is all that the copy button copies. */
 export function buildRequest({ at, timeZone, name, business }, settings) {
-  const zone = settings.requestZone
-  const label = settings.requestLabel
-  const time = part(at, zone, 'time')
-  const shortDate = part(at, zone, 'short')
-  const when = part(at, timeZone, 'long') + GLUE_LONG + part(at, timeZone, 'time')
+  const time = part(at, timeZone, 'time')
+  const shortDate = part(at, timeZone, 'short')
+  const label = zoneName(timeZone, at)
+  const when = part(at, timeZone, 'long') + GLUE_LONG + time
   const subject = `${REQUEST_PREFIX} ${shortDate}${GLUE_SHORT}${time} ${label}`
   const parts = [REQUEST_PREFIX, shortDate + GLUE_SHORT.trim(), time, label]
   if (parts.join(' ') !== subject) throw new Error('Request line mismatch')
-  const myTime = `${LABEL_MY_TIME} ${when} (${timeZone})`
+  if (at % 6e4) throw new Error('Slot off the minute')
+  const ref = `${LABEL_REF} ${new Date(at).toISOString().slice(0, 16)}Z`
   const first = cleanField(name, settings.fieldLimit)
   const body = [
     GREETING,
     '',
-    `${LABEL_TIME} ${part(at, zone, 'long')}${GLUE_LONG}${time} ${label}`,
-    myTime,
+    `${LABEL_TIME} ${when} ${label} (${timeZone})`,
     `${LABEL_NAME} ${first}`,
     `${LABEL_BUSINESS} ${cleanField(business, settings.fieldLimit) || BUSINESS_EMPTY}`,
     REACH_LINE,
     '',
     `${SENT_FROM} ${settings.sentFrom}`,
-    `${LABEL_REF} ${new Date(at).toISOString().slice(0, 16)}Z`,
+    ref,
   ].join('\n')
   return {
-    subject, parts, myTime, when, body, name: first,
-    instagram: subject + '\n' + myTime,
+    subject, parts, ref, when, body, name: first,
+    instagram: subject + '\n' + ref,
     mailto: `mailto:${settings.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`,
   }
 }

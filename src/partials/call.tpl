@@ -23,7 +23,7 @@
 </div>
 
 {{! The script version (SPEC 6.2). Hidden until js/booking.js starts without an error. }}
-<div id="call-request" hidden data-email="{{cfg:contact.email}}" data-sent-from="{{cfg:site.label}}" data-base-tz="{{cfg:call.baseTimeZone}}" data-first-start="{{cfg:call.firstStart}}" data-last-start="{{cfg:call.lastStart}}" data-slot-minutes="{{cfg:call.slotMinutes}}" data-request-tz="{{cfg:call.requestTimeZone}}" data-request-tz-label="{{cfg:call.requestZoneLabel}}" data-notice-hours="{{cfg:call.noticeHours}}" data-weekdays="{{cfg:call.weekdays}}" data-weekdays-ahead="{{cfg:call.weekdaysAhead}}" data-earliest-local="{{cfg:call.earliestLocal}}" data-blocked-dates="{{cfg:call.blockedDates}}" data-field-limit="{{cfg:call.fieldLimit}}">
+<div id="call-request" hidden data-email="{{cfg:contact.email}}" data-sent-from="{{cfg:site.label}}" data-base-tz="{{cfg:call.baseTimeZone}}" data-first-start="{{cfg:call.firstStart}}" data-last-start="{{cfg:call.lastStart}}" data-slot-minutes="{{cfg:call.slotMinutes}}" data-fallback-tz="{{cfg:call.fallbackTimeZone}}" data-notice-hours="{{cfg:call.noticeHours}}" data-weekdays="{{cfg:call.weekdays}}" data-weekdays-ahead="{{cfg:call.weekdaysAhead}}" data-earliest-local="{{cfg:call.earliestLocal}}" data-blocked-dates="{{cfg:call.blockedDates}}" data-field-limit="{{cfg:call.fieldLimit}}">
 <script id="call-messages" type="application/json">{{build:messages}}</script>
 {{#if bookingLink}}
 <div class="booking">
@@ -48,7 +48,7 @@
 <h3 id="call-send-h">{{call.send.h3}}</h3>
 <div id="call-text" class="request-text" data-empty="true">
 <div id="call-line" class="request-line"></div>
-<div id="call-mytime" class="request-mytime"></div>
+<div id="call-ref" class="request-ref"></div>
 </div>
 <p id="call-line-hint" class="hint">{{call.slip.empty}}</p>
 <p id="call-already" class="note-box">{{call.ig.already}}</p>
