@@ -1,0 +1,65 @@
+{
+  "site": {
+    "url": "https://elitrove.github.io",
+    "label": "elitrove.github.io",
+    "name": "Elitrove",
+    "shareImage": "/og/elitrove-share-v1.jpg"
+  },
+  "contact": {
+    "email": "elitrovee@gmail.com",
+    "instagramChat": "https://ig.me/m/elitrove",
+    "instagramProfile": "https://www.instagram.com/elitrove"
+  },
+  "operator": {
+    "name": "Šimon Krkoška"
+  },
+  "call": {
+    "tool": "Google Meet",
+    "baseTimeZone": "Europe/Bratislava",
+    "firstStart": "16:00",
+    "lastStart": "22:30",
+    "slotMinutes": 30,
+    "requestTimeZone": "America/Chicago",
+    "requestZoneLabel": "Central Time",
+    "noticeHours": 18,
+    "weekdays": [1, 2, 3, 4, 5],
+    "weekdaysAhead": 10,
+    "earliestLocal": "07:00",
+    "blockedDates": [],
+    "fieldLimit": 80
+  },
+  "pages": {
+    "home": { "updated": "2026-12-03" },
+    "privacy": { "updated": "2026-12-03" },
+    "terms": { "updated": "2026-12-03" }
+  },
+  "switches": {
+    "freeWeeks": true,
+    "founderPhoto": false,
+    "exampleAds": false,
+    "phone": false,
+    "bookingLink": false,
+    "legalBlock": false,
+    "country": false
+  },
+  "founderPhoto": {
+    "base": "",
+    "width": 0,
+    "height": 0
+  },
+  "phone": {
+    "display": "",
+    "tel": ""
+  },
+  "bookingLink": {
+    "url": "",
+    "provider": ""
+  },
+  "legal": {
+    "lines": [],
+    "postalAddress": ""
+  },
+  "country": {
+    "name": ""
+  }
+}

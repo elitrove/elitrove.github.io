@@ -2,529 +2,239 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Elitrove plans, builds and runs Facebook and Instagram ad campaigns for local service businesses.">
-<meta property="og:title" content="Elitrove">
-<meta property="og:description" content="Elitrove plans, builds and runs Facebook and Instagram ad campaigns for local service businesses.">
-<meta property="og:type" content="website">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Elitrove</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="fontface.css">
-<style>
-  /* Direction: light-luxury editorial. Warm paper, ink, one deep-green family.
-     Hero with a real reel in a phone frame, bento services, numbered process,
-     real work stills, honest FAQ, forest CTA band. */
-  :root{
-    --paper:#f5f3ec;
-    --surface:#fffefb;
-    --ink:#16201a;
-    --muted:#586459;
-    --line:#e4e2d7;
-    --forest:#183f2a;
-    --green:#2b7f4f;
-    --green-soft:#e6efe7;
-    --on-forest:#f4f8f1;
-    --on-forest-muted:#bcd2c0;
-    --shadow:rgba(20,40,28,.45);
-    --logo-1:#183f2a;--logo-2:#22603c;--logo-3:#2b7f4f;--logo-4:#3fa367;
-    --serif:"Fraunces",Georgia,"Times New Roman",serif;
-    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    --maxw:1140px;
-    --gutter:max(20px,env(safe-area-inset-left,0px));
-    --gutter-r:max(20px,env(safe-area-inset-right,0px));
-    --sec:clamp(3.2rem,2rem + 5vw,6rem);
-  }
-  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-    --paper:#0f130f;--surface:#161c16;--ink:#e9ede4;--muted:#9aa89b;--line:#28311f;
-    --forest:#0c1a12;--green:#5fc187;--green-soft:#17251b;
-    --on-forest:#f4f8f1;--on-forest-muted:#a9c1ad;--shadow:rgba(0,0,0,.6);
-    --logo-1:#e9ede4;--logo-2:#cfe9d3;--logo-3:#8fd3a6;--logo-4:#5fc187;
-    color-scheme:dark;
-  }}
-  :root[data-theme="dark"]{
-    --paper:#0f130f;--surface:#161c16;--ink:#e9ede4;--muted:#9aa89b;--line:#28311f;
-    --forest:#0c1a12;--green:#5fc187;--green-soft:#17251b;
-    --on-forest:#f4f8f1;--on-forest-muted:#a9c1ad;--shadow:rgba(0,0,0,.6);
-    --logo-1:#e9ede4;--logo-2:#cfe9d3;--logo-3:#8fd3a6;--logo-4:#5fc187;
-    color-scheme:dark;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  html,body{margin:0}
-  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--surface)}
-  a{color:inherit}
-  img{max-width:100%;display:block}
-  h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.015em;text-wrap:balance;margin:0}
-  p{margin:0}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter-r)}
-  section{padding-block:var(--sec)}
-  [id]{scroll-margin-top:84px}
-
-  /* Header */
-  header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .hdr{display:flex;align-items:center;justify-content:space-between;padding-block:14px;gap:16px}
-  .mark{display:inline-block;font-family:var(--serif);font-weight:600;font-size:1.7rem;letter-spacing:-.012em;line-height:1.1;text-decoration:none}
-  .mark .i{position:relative;display:inline-block}
-  .mark .gem{position:absolute;left:50%;top:.06em;width:.3em;height:auto;transform:translateX(-50%)}
-  .gem polygon{stroke-width:12;stroke-linejoin:round}
-  .gem .g1{fill:var(--logo-1);stroke:var(--logo-1)} .gem .g2{fill:var(--logo-2);stroke:var(--logo-2)}
-  .gem .g3{fill:var(--logo-3);stroke:var(--logo-3)} .gem .g4{fill:var(--logo-4);stroke:var(--logo-4)}
-  nav{display:flex;align-items:center;gap:26px}
-  .nav-links{display:flex;gap:26px}
-  .nav-links a{font-size:.92rem;color:var(--muted);text-decoration:none;transition:color .18s}
-  .nav-links a:hover{color:var(--ink)}
-  .btn{font-family:var(--sans);font-weight:600;font-size:.92rem;border:none;border-radius:999px;padding:.72em 1.35em;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.5em;transition:transform .15s,box-shadow .2s,border-color .2s,color .2s}
-  .btn-primary{background:var(--forest);color:var(--on-forest)}
-  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 22px -10px var(--shadow)}
-  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn-primary{background:var(--green);color:#07130c}}
-  :root[data-theme="dark"] .btn-primary{background:var(--green);color:#07130c}
-  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-  .btn-ghost:hover{border-color:var(--green);color:var(--green)}
-  a:focus-visible,summary:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
-
-  .eyebrow{display:inline-flex;align-items:center;gap:.55em;font-size:.8rem;font-weight:600;color:var(--green);margin-bottom:1.1rem}
-  .eyebrow::before{content:"";width:22px;height:1.5px;background:var(--green)}
-  .sec-head{max-width:48ch;margin-bottom:2.4rem}
-  .sec-head h2{font-size:clamp(1.8rem,1.3rem + 2.2vw,2.8rem);line-height:1.08}
-  .sec-head p{color:var(--muted);margin-top:.9rem;font-size:1.05rem}
-
-  /* Hero */
-  .hero{padding-block:clamp(2.6rem,2rem + 5vw,5.5rem) clamp(2.6rem,2rem + 4vw,4.5rem);overflow:hidden}
-  .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(2rem,1rem + 4vw,4.5rem);align-items:center}
-  .hero-grid > *{min-width:0}
-  h1{font-size:clamp(2.5rem,1.6rem + 4.4vw,4.5rem);line-height:1.02}
-  h1 em{font-style:italic;color:var(--green)}
-  .lead{font-size:clamp(1.05rem,1rem + .5vw,1.28rem);color:var(--muted);max-width:42ch;margin:1.4rem 0 2rem}
-  .hero-cta{display:flex;gap:.9rem;flex-wrap:wrap;align-items:center}
-  .hero-note{font-size:.85rem;color:var(--muted);margin-top:1.3rem}
-
-  .stage{position:relative;justify-self:center;width:min(100%,300px);padding:0 0 34px}
-  .phone{aspect-ratio:9/16;border-radius:30px;border:7px solid var(--ink);background:var(--ink);overflow:hidden;box-shadow:0 40px 70px -40px var(--shadow);transform:rotate(2.5deg)}
-  .phone img{width:100%;height:100%;object-fit:cover}
-  .chip{position:absolute;left:-34px;bottom:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:.9rem 1.05rem;box-shadow:0 24px 40px -28px var(--shadow);max-width:230px}
-  .chip .tag{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
-  .chip ul{list-style:none;margin:.5rem 0 0;padding:0;font-size:.86rem;display:grid;gap:.25rem}
-  .chip li{display:flex;gap:.5rem;align-items:baseline}
-  .chip li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);flex:none;transform:translateY(-1px)}
-
-  /* Positioning strip */
-  .strip{border-block:1px solid var(--line);background:var(--surface);padding-block:0}
-  .strip .wrap{display:flex;gap:clamp(1.5rem,1rem + 3vw,4rem);align-items:center;padding-block:1.8rem;flex-wrap:wrap}
-  .strip .big{font-family:var(--serif);font-size:clamp(1.3rem,1rem + 1.6vw,1.9rem);font-weight:500;line-height:1.25;flex:1 1 320px;min-width:0}
-  .strip .big em{font-style:normal;color:var(--green)}
-  .strip .aside{flex:0 1 320px;color:var(--muted);font-size:.95rem;min-width:0}
-
-  /* Services bento */
-  .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.5rem;min-width:0;grid-column:span 2;transition:transform .2s,border-color .2s}
-  .card:hover{transform:translateY(-3px);border-color:var(--green)}
-  .card.wide{grid-column:span 3;padding:1.9rem}
-  .card .num{font-family:var(--serif);font-size:.95rem;color:var(--green);font-weight:600}
-  .card h3{font-size:1.25rem;margin:.55rem 0 .5rem}
-  .card.wide h3{font-size:1.55rem}
-  .card p{color:var(--muted);font-size:.95rem}
-  .card ul{margin:1rem 0 0;padding:0;list-style:none;display:grid;gap:.4rem;font-size:.92rem}
-  .card li{padding-left:1.1rem;position:relative}
-  .card li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:1.5px;background:var(--green)}
-
-  /* Jobs band */
-  .jobs{margin-top:1.4rem;background:var(--green-soft);border-radius:18px;padding:1.4rem 1.5rem;display:flex;gap:1rem 1.6rem;align-items:center;flex-wrap:wrap}
-  .jobs strong{font-family:var(--serif);font-weight:500;font-size:1.1rem;flex:0 0 auto}
-  .pills{display:flex;gap:.5rem;flex-wrap:wrap;min-width:0}
-  .pills span{font-size:.85rem;border:1px solid color-mix(in srgb,var(--green) 40%,transparent);color:var(--ink);border-radius:999px;padding:.3em .85em;background:var(--surface)}
-
-  /* Process */
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.2rem,1rem + 1.2vw,2rem);counter-reset:step;list-style:none;margin:0;padding:0}
-  .step{min-width:0;border-top:1.5px solid var(--ink);padding-top:1.1rem;counter-increment:step}
-  .step::before{content:counter(step,decimal-leading-zero);font-family:var(--serif);font-size:2.4rem;line-height:1;color:var(--green);display:block;margin-bottom:.8rem}
-  .step h3{font-size:1.2rem;margin-bottom:.45rem}
-  .step p{color:var(--muted);font-size:.95rem}
-
-  /* Work */
-  .work{background:var(--surface);border-block:1px solid var(--line)}
-  .reels{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,.6rem + 2vw,2rem)}
-  .reel{min-width:0;margin:0}
-  .reel .frame{aspect-ratio:9/16;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--ink)}
-  .reel img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-  .reel:hover img{transform:scale(1.04)}
-  .reel figcaption{margin-top:.8rem;font-size:.92rem}
-  .reel figcaption b{display:block;font-family:var(--serif);font-weight:500;font-size:1.08rem}
-  .reel figcaption span{color:var(--muted)}
-  .work-note{margin-top:1.8rem;display:flex;gap:1rem 1.4rem;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:.95rem}
-  .work-note p{flex:1 1 320px;min-width:0}
-
-  /* FAQ */
-  .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1.5rem,1rem + 3vw,4rem);align-items:start}
-  .faq-grid > *{min-width:0}
-  .faq-grid .sec-head{margin-bottom:0;position:sticky;top:100px}
-  details{border-top:1px solid var(--line)}
-  details:last-child{border-bottom:1px solid var(--line)}
-  summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1.1rem 0;font-family:var(--serif);font-size:1.15rem;font-weight:500}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";font-family:var(--sans);font-size:1.3rem;color:var(--green);flex:none;transition:transform .2s}
-  details[open] summary::after{transform:rotate(45deg)}
-  details p{color:var(--muted);padding:0 2rem 1.2rem 0;max-width:62ch}
-
-  /* CTA band */
-  .cta-band{background:var(--forest);color:var(--on-forest);padding-block:0}
-  .cta-band .wrap{padding-block:clamp(3rem,2rem + 4vw,5rem);text-align:center}
-  .cta-band h2{font-size:clamp(1.9rem,1.4rem + 2.4vw,3rem);line-height:1.1;color:var(--on-forest)}
-  .cta-band p{color:var(--on-forest-muted);max-width:50ch;margin:1rem auto 2rem;font-size:1.08rem}
-  .cta-band .btn-primary{background:var(--on-forest);color:#183f2a}
-  .cta-band .small{margin:1.3rem auto 0;font-size:.88rem}
-  .cta-band .small strong{color:var(--on-forest)}
-
-  /* Call request calendar */
-  .cta-band .book-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,1rem + 4vw,4.5rem);align-items:start;text-align:left}
-  .cta-band .book-grid p{margin-left:0;margin-right:0}
-  .book-steps{list-style:none;padding:0;margin:0 0 2rem;display:grid;gap:.7rem;counter-reset:bs}
-  .book-steps li{counter-increment:bs;display:flex;gap:.8rem;align-items:baseline;color:var(--on-forest)}
-  .book-steps li::before{content:counter(bs);font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--on-forest-muted);min-width:1ch}
-  .book{background:color-mix(in srgb,var(--on-forest) 6%,transparent);border:1px solid color-mix(in srgb,var(--on-forest) 20%,transparent);border-radius:22px;padding:clamp(1.2rem,.8rem + 1.6vw,2rem);min-width:0}
-  .book h3{font-size:1.45rem;color:var(--on-forest);margin-bottom:1.2rem}
-  .book fieldset{border:0;padding:0;margin:0 0 1.3rem;min-width:0}
-  .book legend{padding:0;margin-bottom:.6rem;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--on-forest-muted)}
-  .days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.45rem}
-  .times{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.4rem,1fr));gap:.45rem}
-  .pick{font:inherit;color:var(--on-forest);background:transparent;border:1px solid color-mix(in srgb,var(--on-forest) 28%,transparent);border-radius:12px;padding:.55rem .3rem;cursor:pointer;display:grid;gap:.1rem;justify-items:center;line-height:1.2;transition:background .15s,border-color .15s,transform .15s}
-  .pick b{font-weight:600;font-size:.95rem}
-  .pick span{font-size:.76rem;color:var(--on-forest-muted)}
-  .pick:hover{border-color:var(--on-forest);transform:translateY(-1px)}
-  .pick[aria-pressed="true"]{background:var(--on-forest);border-color:var(--on-forest);color:#183f2a}
-  .pick[aria-pressed="true"] span{color:#2b5a3f}
-  .pick:focus-visible,.book input:focus-visible,.book textarea:focus-visible{outline:2px solid var(--on-forest);outline-offset:2px}
-  .cta-band .book .book-empty{grid-column:1/-1;font-size:.95rem;margin:0}
-  .fields{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
-  .fields label{display:grid;gap:.3rem;font-size:.82rem;color:var(--on-forest-muted)}
-  .fields label.full{grid-column:1/-1}
-  .book input,.book textarea{font:inherit;font-size:1rem;color:var(--on-forest);background:color-mix(in srgb,var(--on-forest) 5%,transparent);border:1px solid color-mix(in srgb,var(--on-forest) 28%,transparent);border-radius:10px;padding:.65rem .8rem;width:100%;min-width:0}
-  .book input::placeholder{color:color-mix(in srgb,var(--on-forest-muted) 70%,transparent)}
-  .book textarea{margin-top:.9rem;min-height:9.5rem;resize:vertical;font-size:.9rem;line-height:1.45}
-  .cta-band .book .book-summary{font-family:var(--serif);font-size:1.15rem;color:var(--on-forest);margin:0 0 1rem;max-width:none}
-  .book-actions{display:flex;flex-wrap:wrap;gap:.6rem}
-  .cta-band .book .btn-ghost{color:var(--on-forest);border-color:color-mix(in srgb,var(--on-forest) 40%,transparent)}
-  .cta-band .book .btn-ghost:hover{border-color:var(--on-forest);color:var(--on-forest)}
-  .cta-band .book .book-status{font-size:.92rem;color:var(--on-forest);margin:.9rem 0 0;max-width:none;min-height:1.2em}
-  .cta-band .book .book-note{font-size:.82rem;margin:.9rem 0 0;max-width:none}
-
-  /* Footer */
-  footer{background:var(--surface);border-top:1px solid var(--line)}
-  footer .wrap{padding-block:2.4rem 2rem;display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;align-items:flex-start}
-  footer p{color:var(--muted);font-size:.9rem;margin-top:.6rem;max-width:36ch}
-  .footlinks{display:flex;gap:1.5rem;flex-wrap:wrap}
-  .footlinks a{color:var(--muted);text-decoration:none;font-size:.92rem}
-  .footlinks a:hover{color:var(--green)}
-  .legal{color:var(--muted);font-size:.88rem;width:100%;overflow-wrap:anywhere}
-  .legal a{color:inherit;text-underline-offset:3px}
-  .legal a:hover{color:var(--green)}
-  .copyright{color:var(--muted);font-size:.8rem;width:100%;border-top:1px solid var(--line);padding-top:1.3rem}
-
-  @media (max-width:900px){
-    .cta-band .book-grid{grid-template-columns:1fr}
-    .steps{grid-template-columns:repeat(2,1fr)}
-    .card,.card.wide{grid-column:span 3}
-  }
-  @media (max-width:760px){
-    .hero-grid{grid-template-columns:1fr;gap:2.6rem}
-    .stage{width:min(72%,260px)}
-    .chip{left:-22px}
-    .nav-links{display:none}
-    .card,.card.wide{grid-column:span 6}
-    .faq-grid{grid-template-columns:1fr}
-    .faq-grid .sec-head{position:static}
-    .reels{grid-template-columns:repeat(3,minmax(190px,1fr));overflow-x:auto;padding-bottom:.6rem;scroll-snap-type:x mandatory}
-    .reel{scroll-snap-align:start}
-  }
-  @media (max-width:480px){
-    .fields{grid-template-columns:1fr}
-    .steps{grid-template-columns:1fr}
-  }
-  @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
-</style>
+<meta name="color-scheme" content="light dark">
+<title>Elitrove | Facebook ads for local service businesses</title>
+<meta name="description" content="Elitrove plans, builds and runs Facebook and Instagram ad campaigns for local service businesses. Monthly fee from $500, no long contract.">
+<link rel="canonical" href="https://elitrove.github.io/">
+<link rel="preload" href="/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="/js/slots.js">
+<style>@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("/fonts/inter-normal-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Fraunces";font-style:normal;font-weight:100 900;font-display:swap;src:url("/fonts/fraunces-normal-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Inter Fallback";src:local("Arial"),local("Roboto");size-adjust:107%;ascent-override:90.5%;descent-override:22.5%;line-gap-override:0%}@font-face{font-family:"Fraunces Fallback";src:local("Georgia"),local("Noto Serif");size-adjust:104%;ascent-override:94%;descent-override:24.5%;line-gap-override:0%}:root{color-scheme:light dark;--bg:#f5f3ec;--surface:#fffefb;--text:#16201a;--text-muted:#586459;--line:#e4e2d7;--control-line:#586459;--link:#183f2a;--rule:#183f2a;--focus:#183f2a;--primary-bg:#183f2a;--primary-bg-hover:#22603c;--primary-fg:#f4f8f1;--numeral:#2b7f4f;--note-bg:#e6efe7;--pick-bg:#f5f3ec;--band:#183f2a;--on-band:#f4f8f1;--on-band-muted:#bcd2c0;--focus-on-band:#f4f8f1;--gem-1:#183f2a;--gem-2:#22603c;--gem-3:#2b7f4f;--gem-4:#3fa367;--sans:"Inter","Inter Fallback",system-ui,sans-serif;--serif:"Fraunces","Fraunces Fallback",Georgia,serif;--fs-small:clamp(0.9375rem,0.9119rem + 0.1136vw,1rem);--fs-body:clamp(1.0625rem,1.0369rem + 0.1136vw,1.125rem);--fs-lead:clamp(1.1875rem,1.1108rem + 0.3409vw,1.375rem);--fs-h3:clamp(1.25rem,1.1477rem + 0.4545vw,1.5rem);--fs-line:clamp(1.375rem,1.1193rem + 1.1364vw,2rem);--fs-h2:clamp(1.625rem,1.267rem + 1.5909vw,2.5rem);--fs-h1:clamp(2.125rem,1.4602rem + 2.9545vw,3.75rem);--s-1:0.25rem;--s-2:0.5rem;--s-3:0.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;--s-7:3rem;--s-8:4rem;--space-section:clamp(3.5rem,2.4773rem + 4.5455vw,6rem);--gutter:clamp(1.25rem,0.7386rem + 2.2727vw,2.5rem);--page:68rem;--measure:34em;--tap:2.75rem;--r-s:4px;--r-m:8px;--call-stage-min:60rem;--scroll:auto}@media (prefers-color-scheme:dark){:root{--bg:#0f130f;--surface:#161c16;--text:#e9ede4;--text-muted:#9aa89b;--line:#28311f;--control-line:#9aa89b;--link:#5fc187;--rule:#5fc187;--focus:#8fd3a6;--primary-bg:#5fc187;--primary-bg-hover:#8fd3a6;--primary-fg:#07130c;--numeral:#5fc187;--note-bg:#17251b;--pick-bg:#0f130f;--band:#0c1a12;--on-band:#f4f8f1;--on-band-muted:#a9c1ad;--focus-on-band:#8fd3a6;--gem-1:#e9ede4;--gem-2:#cfe9d3;--gem-3:#8fd3a6;--gem-4:#5fc187}}@media (min-width:48rem){:root{--call-stage-min:85rem}}@media (min-width:60rem){:root{--call-stage-min:100rem}}*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:4.5rem}body{margin:0;background:var(--bg);color:var(--text);font:400 var(--fs-body)/1.55 var(--sans);overflow-wrap:break-word}h1,h2,h3,h4,p,ul,ol,dl,dd,figure,fieldset,legend{margin:0;padding:0}ul,ol{list-style:none}fieldset{border:0;min-inline-size:0}button,input,textarea{font:inherit;color:inherit;margin:0}em,i,cite,address{font-style:normal}em{font-weight:600}[hidden]{display:none!important}h1,h2,h3,.statement,.slip-title{font-family:var(--serif);font-weight:600;text-wrap:balance}h1{font-size:var(--fs-h1);line-height:1.08;letter-spacing:-.02em;max-inline-size:11.5em;text-wrap:wrap}h2{font-size:var(--fs-h2);line-height:1.15;letter-spacing:-.015em}h3,.slip-title{font-size:var(--fs-h3);line-height:1.25;letter-spacing:-.01em}.statement{font-size:var(--fs-line);line-height:1.25;letter-spacing:-.01em}h4,label,legend,dt,.slip h3,.send-lead,.terms-price{font:600 var(--fs-body)/1.4 var(--sans);letter-spacing:0}p,li,dd{max-inline-size:var(--measure);text-wrap:pretty}.lead{font-size:var(--fs-lead);line-height:1.45}a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.band :focus-visible{outline-color:var(--focus-on-band)}.slip :focus-visible{outline-color:var(--focus)}.wrap{max-inline-size:var(--page);margin-inline:auto;padding-inline:max(var(--gutter),env(safe-area-inset-left)) max(var(--gutter),env(safe-area-inset-right))}.section{margin-block-start:var(--space-section)}.split>h2{margin-block-end:var(--s-4)}.flow>*+*{margin-block-start:var(--s-4)}.flow>h3:not(:first-child){margin-block-start:var(--s-7)}.skip-link{position:absolute;inset-block-start:var(--s-2);inset-inline-start:var(--s-2);z-index:3;transform:translateY(-300%)}.skip-link:focus{transform:none}.site-header{position:sticky;inset-block-start:0;z-index:2;background:var(--surface);border-block-end:1px solid var(--line);padding-block-start:env(safe-area-inset-top)}.site-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 var(--s-4);min-block-size:3.5rem}.mark{display:inline-block;padding-block:var(--s-2);font:600 1.625rem/1.1 var(--serif);letter-spacing:-.012em;color:var(--text);text-decoration:none}.mark .i{position:relative;display:inline-block}.gem{position:absolute;inset-block-start:.06em;inset-inline-start:50%;inline-size:.3em;block-size:auto;transform:translateX(-50%)}.gem polygon{stroke-width:12;stroke-linejoin:round}.g1{fill:var(--gem-1);stroke:var(--gem-1)}.g2{fill:var(--gem-2);stroke:var(--gem-2)}.g3{fill:var(--gem-3);stroke:var(--gem-3)}.g4{fill:var(--gem-4);stroke:var(--gem-4)}.btn{display:inline-flex;align-items:center;justify-content:center;min-block-size:3rem;padding:var(--s-1) 1.25rem;border:1px solid transparent;border-radius:var(--r-m);background:none;font:600 var(--fs-body)/1.2 var(--sans);text-align:center;text-decoration:none;cursor:pointer}.btn:active{transform:translateY(1px)}.btn-primary{background:var(--primary-bg);color:var(--primary-fg)}.btn-secondary{border:1.5px solid var(--link);color:var(--link)}.btn-quiet,.link-quiet{display:inline-flex;align-items:center;min-block-size:var(--tap);padding:0;border:0;background:none;color:var(--link);font:600 var(--fs-body)/1.2 var(--sans);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;cursor:pointer}.btn-quiet:active{transform:none}.btn-hero{min-block-size:3.25rem;inline-size:100%}.btn-small{min-block-size:var(--tap);padding-inline:var(--s-4)}.intro{padding-block-start:var(--s-5)}.intro .lead{margin-block-start:var(--s-4)}.actions{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-1);margin-block-start:var(--s-5)}.terms-note{margin-block-start:var(--s-5);padding-block-start:var(--s-4);border-block-start:2px solid var(--rule)}.terms-note p+p{margin-block-start:var(--s-4)}.terms-note .terms-first{margin-block-start:var(--s-2)}.sheet,.slip{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-s);padding:var(--s-4)}.sheet{border-block-start:2px solid var(--rule)}.sheet-row{padding-block:var(--s-4);border-block-start:1px solid var(--line)}.sheet-row:first-child{padding-block-start:0;border:0}.sheet-row:last-child{padding-block-end:0}.plain-list>li{padding-block:var(--s-4);border-block-start:1px solid var(--line)}.plain-list>li:last-child{border-block-end:1px solid var(--line)}.plain-list h3+p,.steps h4+p,.qa h3+p{margin-block-start:var(--s-1)}.steps{counter-reset:step}.steps>li{counter-increment:step;display:grid;grid-template-columns:3rem minmax(0,1fr);align-content:start}.steps>li+li{margin-block-start:var(--s-5)}.steps>li::before{content:counter(step);grid-row:1/span 2;font:600 var(--fs-h2)/1 var(--serif);color:var(--numeral)}.steps>li>*{grid-column:2}.qa h3:not(:first-child){margin-block-start:var(--s-6)}.band{position:relative;margin-block-start:var(--space-section);padding-block:var(--space-section);background:var(--band);color:var(--on-band)}.anchor{position:absolute;inset-block-start:0;block-size:0}.call-grid{display:grid;gap:var(--s-5)}.call-intro .lead{margin-block-start:var(--s-4)}.slip{container-type:inline-size;color:var(--text)}.call-stage{min-block-size:var(--call-stage-min)}.call-stage[data-js="failed"],.call-stage[data-js="nodays"]{min-block-size:0}.slip-title{margin-block-end:var(--s-4);padding-block-end:var(--s-3);border-block-end:2px solid var(--rule)}.slip-title,.slip .note-box{max-inline-size:none}.slip fieldset,.slip-send{margin-block-start:var(--s-5)}.slip legend,.slip h3{margin-block-end:var(--s-2)}.days,.times{display:grid;gap:var(--s-2)}.days{grid-template-columns:repeat(auto-fill,minmax(3.5rem,1fr));max-inline-size:22rem}.times{grid-template-columns:repeat(auto-fill,minmax(5.5rem,1fr));max-inline-size:27rem}.times:not(:empty){margin-block-start:var(--s-2)}.pick{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-block-size:3rem;padding:var(--s-1) 0;border:1px solid var(--control-line);border-radius:var(--r-m);background:var(--pick-bg);color:var(--text);font:600 var(--fs-body)/1.2 var(--sans);font-variant-numeric:tabular-nums;cursor:pointer}.days .pick{min-block-size:3.5rem}.pick span+span{font-weight:400;font-size:var(--fs-small);font-variant-numeric:normal}.pick[aria-pressed="true"]{background:var(--primary-bg);border-color:var(--primary-bg);color:var(--primary-fg)}.pick[aria-pressed="true"]::after{content:"";position:absolute;inset-block-end:5px;inset-inline:25%;block-size:2px;background:currentColor}.hint{font-size:var(--fs-small);line-height:1.5;color:var(--text-muted)}.times+.hint{margin-block-start:var(--s-3)}.status,.field-error{font:600 var(--fs-small)/1.5 var(--sans)}.status{min-block-size:1.5em}.slip>div>.status{margin-block-start:var(--s-3)}.request-text{user-select:all;-webkit-user-select:all}.request-line{font:600 var(--fs-line)/1.3 var(--serif);min-block-size:2.6em;background-image:linear-gradient(to top,var(--control-line) 1px,transparent 1px);background-size:100% 1.3em}.nb{white-space:nowrap}.request-line .nb{display:inline-block}.request-mytime{min-block-size:1.55em;margin-block-start:var(--s-2)}.request-text+.hint{margin-block-start:var(--s-2)}.note-box{margin-block-start:var(--s-4);padding:var(--s-3) var(--s-4);border-radius:var(--r-s);background:var(--note-bg)}.send-lead{margin-block:var(--s-5) var(--s-4)}.routes{display:grid;gap:var(--s-6)}.route{display:grid;gap:var(--s-3);align-content:start}.route label{margin-block-end:calc(var(--s-2) * -1)}input,textarea{display:block;inline-size:100%;min-block-size:3rem;padding:var(--s-2) var(--s-3);border:1px solid var(--control-line);border-radius:var(--r-s);background:var(--surface);font:400 var(--fs-body)/1.4 var(--sans)}textarea{min-block-size:8.5rem;resize:vertical}input:focus-visible,textarea:focus-visible{outline-offset:2px;border-color:var(--focus)}input[aria-invalid="true"]{border:2px solid var(--text)}.address-line{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s-3)}.copyable{font-weight:600;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}.slip-foot{margin-block-start:var(--s-5);padding-block-start:var(--s-4);border-block-start:1px solid var(--line);font-size:var(--fs-small);line-height:1.5}.slip-foot p+p{margin-block-start:var(--s-2)}.site-footer{padding-block:var(--s-7);font-size:var(--fs-small);line-height:1.5;color:var(--text-muted);overflow-wrap:anywhere}.site-footer .wrap>*{margin-block-end:var(--s-4);break-inside:avoid}.footer-links{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5)}.footer-links a,.slip-foot a,.contact-line a{display:inline-flex;align-items:center;min-block-size:var(--tap)}.doc{padding-block:var(--s-7)}.doc .wrap>*{max-inline-size:var(--measure)}.doc .wrap>*+*{margin-block-start:var(--s-4)}.doc .wrap>h2{margin-block-start:var(--s-7);font-size:var(--fs-h3);line-height:1.25;letter-spacing:-.01em}.doc ul{padding-inline-start:var(--s-5);list-style:disc}.doc li+li{margin-block-start:var(--s-2)}.doc .note-box{margin-block-start:var(--s-5)}.doc .actions{margin-block-start:var(--s-5)}@media (max-width:29.99rem){.band .wrap{padding-inline:max(var(--s-3),env(safe-area-inset-left)) max(var(--s-3),env(safe-area-inset-right))}}@media (max-width:24.99rem){.slip{padding-inline:var(--s-3)}}@media (max-width:21rem){html{scroll-padding-top:7rem}}@media (min-width:30rem){.btn-hero{inline-size:auto}.actions{flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-5)}}@media (min-width:48rem){.site-header .wrap{min-block-size:4rem}.mark{font-size:1.75rem}.sheet,.slip{padding:var(--s-6)}.sheet-row{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:var(--s-5)}.site-footer .wrap{columns:2;column-gap:var(--s-7)}}@media (min-width:60rem){.split,.intro-grid,.call-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s-7)}.split>h2{margin:0}.intro{padding-block-start:var(--s-7)}.intro-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end}.terms-note{margin:0;padding:0 0 0 var(--s-5);border-block-start:0;border-inline-start:2px solid var(--rule)}.call-grid{align-items:start}.call-intro{position:sticky;inset-block-start:5.5rem}}@container (min-width:34rem){.routes{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media (hover:hover) and (pointer:fine){a:hover{text-decoration-thickness:2px}.btn-primary:hover{background:var(--primary-bg-hover)}.btn-secondary:hover,.pick:hover{background:var(--note-bg)}.pick:hover{border-color:var(--link)}.pick[aria-pressed="true"]:hover{background:var(--primary-bg);border-color:var(--primary-bg)}}@media (prefers-reduced-motion:no-preference){html{scroll-behavior:var(--scroll);animation:scroll-on 0s 1s forwards}@keyframes scroll-on{to{--scroll:smooth}}.btn,.pick{transition:background-color .12s ease,border-color .12s ease,transform .12s ease}.request-text[data-empty="false"] .nb,.request-text[data-empty="false"] .request-mytime{animation:rise .18s ease both}.request-text[data-empty="false"] .request-mytime{animation-delay:.06s}@keyframes rise{from{opacity:0;transform:translateY(.25em)}}}@media (forced-colors:active){.pick[aria-pressed="true"]{border:3px solid Highlight}.request-line{border-block-end:1px solid}}@media print{:root{--bg:white;--surface:white;--text:black;--text-muted:black;--line:black;--control-line:black;--link:black;--rule:black;--numeral:black;--note-bg:white;--band:white;--on-band:black;--gem-1:black;--gem-2:black;--gem-3:black;--gem-4:black;--call-stage-min:0;--fs-small:10pt;--fs-body:11pt;--fs-lead:12pt;--fs-h3:13pt;--fs-line:14pt;--fs-h2:15pt;--fs-h1:22pt}.site-header{position:static}.skip-link,.btn:not([href^="https:"]),#call-request{display:none!important}#call-fallback{display:block!important}a{display:inline!important}.btn{padding:0;border:0;background:none;color:var(--text);text-decoration:underline}.slip{border:1pt solid}a[href^="https:"]::after{content:" (" attr(href) ")"}h2,h3{break-after:avoid}.sheet-row,li{break-inside:avoid}}</style>
+<noscript><style>.call-stage{min-block-size:0}</style></noscript>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fffefb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161c16" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elitrove">
+<meta property="og:title" content="Facebook and Instagram ads for local service businesses">
+<meta property="og:description" content="It starts with a quick 10-minute call. Monthly fee from $500, no long contract.">
+<meta property="og:url" content="https://elitrove.github.io/">
+<meta property="og:image" content="https://elitrove.github.io/og/elitrove-share-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Elitrove name with a green gem as the dot of the i. Under it: Facebook and Instagram ads for local service businesses.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://elitrove.github.io/#org","name":"Elitrove","url":"https://elitrove.github.io/","logo":"https://elitrove.github.io/icon-512.png","description":"Elitrove plans, builds and runs Facebook and Instagram ad campaigns for local service businesses.","email":"elitrovee@gmail.com","founder":{"@type":"Person","name":"Šimon Krkoška"},"sameAs":["https://www.instagram.com/elitrove"]},{"@type":"WebSite","@id":"https://elitrove.github.io/#site","url":"https://elitrove.github.io/","name":"Elitrove","publisher":{"@id":"https://elitrove.github.io/#org"}}]}</script>
+<script type="module" src="/js/booking.js"></script>
 </head>
 <body>
-<header>
-  <div class="wrap hdr">
-    <a class="mark" href="#top" aria-label="Elitrove home">el<span class="i">ı<svg class="gem" viewBox="76 58 360 424" aria-hidden="true" focusable="false"><polygon class="g1" points="168.0,70.0 205.8,70.0 169.8,160.0 88.0,160.0"/><polygon class="g1" points="238.2,70.0 273.8,70.0 309.8,160.0 202.2,160.0"/><polygon class="g1" points="306.2,70.0 344.0,70.0 424.0,160.0 342.2,160.0"/><polygon class="g2" points="104.3,190.0 407.7,190.0 363.3,272.0 148.7,272.0"/><polygon class="g3" points="165.0,302.0 347.0,302.0 306.9,376.0 205.1,376.0"/><polygon class="g4" points="221.3,406.0 290.7,406.0 256.0,470.0"/></svg></span>trove</a>
-    <nav aria-label="Main navigation">
-      <span class="nav-links">
-        <a href="#services">Services</a>
-        <a href="#process">How it works</a>
-        <a href="#work">Our work</a>
-        <a href="#faq">Questions</a>
-      </span>
-      <a class="btn btn-primary" href="#contact">Book a call</a>
-    </nav>
-  </div>
+<a class="skip-link btn btn-primary" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="mark" href="/" aria-label="Elitrove home">el<span class="i">ı<svg class="gem" viewBox="76 58 360 424" aria-hidden="true" focusable="false"><polygon class="g1" points="168.0,70.0 205.8,70.0 169.8,160.0 88.0,160.0"/><polygon class="g1" points="238.2,70.0 273.8,70.0 309.8,160.0 202.2,160.0"/><polygon class="g1" points="306.2,70.0 344.0,70.0 424.0,160.0 342.2,160.0"/><polygon class="g2" points="104.3,190.0 407.7,190.0 363.3,272.0 148.7,272.0"/><polygon class="g3" points="165.0,302.0 347.0,302.0 306.9,376.0 205.1,376.0"/><polygon class="g4" points="221.3,406.0 290.7,406.0 256.0,470.0"/></svg></span>trove</a>
+<a class="btn btn-secondary btn-small" href="#call">Book a call</a>
+</div>
 </header>
-
-<main id="top">
-  <section class="hero" aria-labelledby="hero-h">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow">Facebook and Instagram ads for local service businesses</span>
-        <h1 id="hero-h">Booked jobs, not just <em>cheap leads.</em></h1>
-        <p class="lead">Elitrove plans, builds and runs Meta ad campaigns for local service businesses, from roofers and AC companies to pressure washers and landscapers. We write the ads, design the images from your job photos, manage the campaigns every day, and send you a weekly update on what they bring in.</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#contact">Book a call</a>
-          <a class="btn btn-ghost" href="#services">See what we do</a>
-        </div>
-        <p class="hero-note">It starts with a short Zoom call. Monthly fee from $500, no long contract.</p>
-      </div>
-
-      <div class="stage">
-        <div class="phone">
-          <img src="img/reel-garden.jpg" width="360" height="640" alt="Still from an Elitrove reel: a gardener watering plants with the caption 'Run your ads before the busy season, not during it.'" fetchpriority="high">
-        </div>
-        <aside class="chip" aria-label="What you see every week">
-          <span class="tag">Your weekly report</span>
-          <ul>
-            <li>Ad spend</li>
-            <li>Leads and cost per lead</li>
-            <li>Jobs booked</li>
-          </ul>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <div class="strip">
-    <div class="wrap">
-      <p class="big">Your next customer is <em>already scrolling</em>.</p>
-      <p class="aside">People open Facebook and Instagram every day, long before they need a roofer or an AC repair. Show them real photos of your work in your own area, and yours is the name they remember.</p>
-    </div>
-  </div>
-
-  <section id="services" aria-labelledby="services-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">What we do</span>
-        <h2 id="services-h">What you get every month.</h2>
-        <p>One small team does all of it, so nothing gets lost between people.</p>
-      </div>
-
-      <div class="bento">
-        <article class="card wide">
-          <span class="num">01</span>
-          <h3>Meta ad campaigns</h3>
-          <p>Real campaigns in Ads Manager, not boosted posts.</p>
-          <ul>
-            <li>Campaign structure and budget plan</li>
-            <li>Targeting pinned to your service area</li>
-            <li>Lead forms that ask the right questions</li>
-            <li>Several ads per offer, so the data picks the winner</li>
-          </ul>
-        </article>
-        <article class="card wide">
-          <span class="num">02</span>
-          <h3>Ad texts and images</h3>
-          <p>The part people actually see. We make it in house.</p>
-          <ul>
-            <li>Ad texts written for your trade and your area</li>
-            <li>Different hooks tested against each other</li>
-            <li>Image ads designed from your own job photos</li>
-            <li>Before-and-afters of your real work, no stock photos</li>
-          </ul>
-        </article>
-        <article class="card">
-          <span class="num">03</span>
-          <h3>Offer</h3>
-          <p>A reason to act now: a free check, a seasonal deal, a clear price. We shape it with you before any ad runs.</p>
-        </article>
-        <article class="card">
-          <span class="num">04</span>
-          <h3>Daily checks</h3>
-          <p>We look at your account every day and change what stops working, so your budget does not sit on a tired ad.</p>
-        </article>
-        <article class="card">
-          <span class="num">05</span>
-          <h3>Weekly update</h3>
-          <p>Every week you hear what we ran, what it brought in and what we are changing next. No dashboard to learn.</p>
-        </article>
-      </div>
-
-      <div class="jobs">
-        <strong>Jobs worth advertising</strong>
-        <div class="pills">
-          <span>Roof repairs and replacements</span>
-          <span>AC tune-ups and installs</span>
-          <span>Electrical and plumbing jobs</span>
-          <span>Pressure washing</span>
-          <span>Tree work</span>
-          <span>Fences and decks</span>
-          <span>Painting</span>
-          <span>Car detailing</span>
-          <span>Junk removal and cleaning</span>
-          <span>Garden makeovers</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="process" aria-labelledby="process-h" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">How it works</span>
-        <h2 id="process-h">Four steps from first message to booked work.</h2>
-      </div>
-      <ol class="steps">
-        <li class="step">
-          <h3>Quick call</h3>
-          <p>A short Zoom call. We look at your page, your offer and any ads you run now, and tell you straight if we can help.</p>
-        </li>
-        <li class="step">
-          <h3>Offer and ads</h3>
-          <p>We agree on one offer for one service area, then write the ads and design the images around it.</p>
-        </li>
-        <li class="step">
-          <h3>Launch</h3>
-          <p>You add us as a partner on your ad account, so you never share a password. Then the campaign goes live.</p>
-        </li>
-        <li class="step">
-          <h3>Report and scale</h3>
-          <p>Every week you see spend, leads and booked jobs. Budget moves to the ads that bring work.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="work" class="work" aria-labelledby="work-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Our work</span>
-        <h2 id="work-h">Videos from our own Instagram.</h2>
-        <p>Short explainers on how local ads work: what to show, who should see it, and how to use your reviews.</p>
-      </div>
-      <div class="reels">
-        <figure class="reel">
-          <div class="frame"><img src="img/reel-mower.jpg" width="360" height="640" loading="lazy" alt="Reel still: a landscaper on a ride-on mower, caption 'A ten second clip of your work beats a stock photo.'"></div>
-          <figcaption><b>Show the real work</b><span>Why a phone clip beats a stock photo</span></figcaption>
-        </figure>
-        <figure class="reel">
-          <div class="frame"><img src="img/reel-area.jpg" width="360" height="640" loading="lazy" alt="Reel still: aerial view of a neighbourhood, caption 'Homeowners, in your area, who actually hire you.'"></div>
-          <figcaption><b>Pick who sees it</b><span>Boosting versus a real campaign</span></figcaption>
-        </figure>
-        <figure class="reel">
-          <div class="frame"><img src="img/reel-reviews.jpg" width="360" height="640" loading="lazy" alt="Reel still: a man on the phone, caption 'Your reviews are the best ad you're not running.'"></div>
-          <figcaption><b>Reviews as ads</b><span>Turning five-star reviews into creative</span></figcaption>
-        </figure>
-      </div>
-      <div class="work-note">
-        <p>Client campaigns will be added here as they finish. Until then, judge us on the work itself.</p>
-        <a class="btn btn-ghost" href="https://www.instagram.com/elitrove" target="_blank" rel="noopener">Watch them on Instagram</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="faq" aria-labelledby="faq-h">
-    <div class="wrap faq-grid">
-      <div class="sec-head">
-        <span class="eyebrow">Straight answers</span>
-        <h2 id="faq-h">Questions owners ask us.</h2>
-        <p>If yours is not here, message us. A person replies.</p>
-      </div>
-      <div>
-        <details open>
-          <summary>Do you have case studies?</summary>
-          <p>Not yet. Elitrove is a new agency, and we will not show you made-up numbers or borrowed testimonials. What we can show is the work: the ads, the videos and this site. That is why it starts with a call, so you can judge us before you spend anything.</p>
-        </details>
-        <details>
-          <summary>How much ad budget do I need?</summary>
-          <p>Most local campaigns can start at around $10 to $20 a day. What matters more than size is focus: one offer, one service area. You pay the ad spend straight to Meta.</p>
-        </details>
-        <details>
-          <summary>What should a lead cost?</summary>
-          <p>Home-service leads from Meta often land somewhere around $26 to $50. That is a general industry range, not our result and not a promise. Your offer, your area and how fast you reply all move it.</p>
-        </details>
-        <details>
-          <summary>What does it cost to work with you?</summary>
-          <p>Either a flat monthly fee from $500, or $500 a month plus 10% of jobs signed from our leads, depending on your trade and the size of your jobs. You get your exact price on the call, before any work begins. Ad spend is separate and goes straight to Meta.</p>
-        </details>
-        <details>
-          <summary>Is there a contract?</summary>
-          <p>No long contract. We start, look at the results together after two weeks, and decide from there.</p>
-        </details>
-        <details>
-          <summary>What do you need from me?</summary>
-          <p>Partner access to your ad account in Meta Business settings, photos or short phone clips of real jobs, your service area, the jobs you want more of, and someone who answers new leads quickly.</p>
-        </details>
-        <details>
-          <summary>Is my ad account safe with you?</summary>
-          <p>You never share a password. You add us as a partner in Meta Business settings, and you can remove us there at any time. The ad account and the page stay yours. This site itself sets no cookies and loads nothing from third parties.</p>
-        </details>
-        <details>
-          <summary>Which businesses do you work with?</summary>
-          <p>Local service businesses: roofers, AC and heating, electricians, plumbers, pressure washing, tree service, fencing, painting, detailing, cleaning and landscaping. If homeowners in your area hire you, the same setup fits.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="cta-band" aria-labelledby="contact-h">
-    <div class="wrap book-grid">
-      <div>
-        <h2 id="contact-h">Want more booked jobs from your ads?</h2>
-        <p>Pick a time for a short Zoom call. We look at what you run now and tell you straight if we can help.</p>
-        <ol class="book-steps">
-          <li>Pick a day and a time that suits you.</li>
-          <li>Send the request by email or Instagram.</li>
-          <li>We confirm and send you the Zoom link.</li>
-        </ol>
-        <a class="btn btn-primary" href="https://www.instagram.com/elitrove" target="_blank" rel="noopener">Message us on Instagram</a>
-        <p class="small">Or just send <strong>CALL</strong> to <strong>@elitrove</strong> and we will find a time.</p>
-      </div>
-      <div class="book" id="booking" data-email="elitrovee@gmail.com" hidden>
-        <h3>Request a call</h3>
-        <fieldset>
-          <legend>1. Day</legend>
-          <div class="days"></div>
-        </fieldset>
-        <fieldset>
-          <legend>2. Time, shown in your local time</legend>
-          <div class="times"></div>
-        </fieldset>
-        <fieldset>
-          <legend>3. About you</legend>
-          <div class="fields">
-            <label>Your name<input name="name" type="text" maxlength="80" autocomplete="name" placeholder="Dan"></label>
-            <label>Business<input name="business" type="text" maxlength="80" autocomplete="organization" placeholder="Dan's Roofing"></label>
-            <label class="full">Instagram or phone, so we can confirm<input name="contact" type="text" maxlength="80" placeholder="@yourbusiness or your number"></label>
-          </div>
-        </fieldset>
-        <p class="book-summary" aria-live="polite"></p>
-        <div class="book-actions">
-          <button class="btn btn-primary book-email" type="button">Send request by email</button>
-          <button class="btn btn-ghost book-instagram" type="button">Copy and open Instagram</button>
-        </div>
-        <p class="book-status" role="status"></p>
-        <textarea class="book-text" readonly hidden aria-label="Your call request, ready to copy"></textarea>
-        <p class="book-note">This is a request, not a confirmed booking. We reply to confirm and send the Zoom link. This site does not store or send what you type. Your request goes out from your own email or Instagram.</p>
-      </div>
-    </div>
-  </section>
+<main id="main" tabindex="-1">
+<section id="intro" class="intro" aria-labelledby="intro-h">
+<div class="wrap intro-grid">
+<div>
+<h1 id="intro-h">Facebook and Instagram ads for local service businesses</h1>
+<p class="lead">On a quick <span class="nb">10-minute</span> call, you see 3 sample ads made for your business.</p>
+<div class="actions">
+<a class="btn btn-primary btn-hero" href="#call">Book a call</a>
+<a class="link-quiet" href="https://ig.me/m/elitrove">Message @elitrove</a>
+</div>
+</div>
+<div class="terms-note">
+<p class="terms-price">Monthly fee from $500.</p>
+<p class="terms-first">The first 2 weeks are free. You only pay Meta for the ad spend. On day 14 we look at the numbers together and you decide. No long contract.</p>
+<p class="terms-trust">Elitrove is run by Simon. Remote, based in Europe, working with US businesses. The ads run in your own ad account, and you never share a password.</p>
+</div>
+</div>
+</section>
+<section id="the-call" class="section" aria-labelledby="the-call-h">
+<div class="wrap split">
+<h2 id="the-call-h">The <span class="nb">10-minute</span> call</h2>
+<div class="flow">
+<p class="lead">A quick <span class="nb">10-minute</span> call, so you can see the work before you decide anything.</p>
+<ul class="plain-list" role="list">
+<li><h3>You see 3 sample ads</h3><p>Made for your business and shown on the call.</p></li>
+<li><h3>You get your exact price</h3><p>On the call, before any work begins.</p></li>
+<li><h3>You decide after</h3><p>Ask anything. No is a fine answer.</p></li>
+</ul>
+<p>Simon holds every call himself.</p>
+</div>
+</div>
+</section>
+<section id="who" class="section" aria-labelledby="who-h">
+<div class="wrap split">
+<h2 id="who-h">Who you deal with</h2>
+<div class="flow">
+<p class="statement">I'm Simon. I run Elitrove.</p>
+<p>Elitrove is a new agency, and we will not show you <span class="nb">made-up</span> numbers or borrowed testimonials.</p>
+</div>
+</div>
+</section>
+<section id="price" class="section" aria-labelledby="price-h">
+<div class="wrap split">
+<h2 id="price-h">What it costs</h2>
+<div class="flow">
+<dl class="sheet">
+<div class="sheet-row"><dt>Either: smaller jobs</dt><dd>A flat monthly fee from $500.</dd></div>
+<div class="sheet-row"><dt>Or: bigger jobs</dt><dd>$500 a month plus 10% of jobs signed from our leads. If nothing signs, you only pay the $500.</dd></div>
+<div class="sheet-row"><dt>First 2 weeks</dt><dd>The first 2 weeks are free. You only pay Meta for the ad spend. On day 14 we look at the numbers together and you decide. No long contract.</dd></div>
+<div class="sheet-row"><dt>Ad spend</dt><dd>Ad spend is separate and goes straight to Meta. Most local campaigns can start at around $10 to $20 a day.</dd></div>
+</dl>
+<p>Which one depends on your trade and the size of your jobs. You get your exact price on the call, before any work begins.</p>
+</div>
+</div>
+</section>
+<section id="yours" class="section" aria-labelledby="yours-h">
+<div class="wrap split">
+<h2 id="yours-h">What stays yours</h2>
+<div class="flow">
+<p class="statement">You never share a password.</p>
+<p>You add us as a partner in Meta Business settings, and you can remove us there at any time. The ad account and the page stay yours.</p>
+<ul class="plain-list" role="list">
+<li>Your leads are yours only.</li>
+<li>You approve every ad before it goes live.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="how" class="section" aria-labelledby="how-h">
+<div class="wrap split">
+<h2 id="how-h">What you get and how it starts</h2>
+<div class="flow">
+<h3>Each month</h3>
+<ul class="plain-list" role="list">
+<li>Facebook and Instagram ads, run and managed in your own ad account.</li>
+<li>New ad text.</li>
+<li>Images made from your own job photos.</li>
+<li>A weekly update: ad spend, leads and cost per lead, jobs booked.</li>
+<li>One reason for people to act now, shaped with you before any ad runs.</li>
+</ul>
+<h3>How it starts</h3>
+<ol class="steps" role="list">
+<li><h4>A quick <span class="nb">10-minute</span> call</h4><p><a href="#call">Pick a time</a> at the bottom of this page.</p></li>
+<li><h4>You add us as a partner in Meta Business settings</h4><p>Never a password.</p></li>
+<li><h4>Your ads go live</h4><p>Your first update comes within a week.</p></li>
+</ol>
+</div>
+</div>
+</section>
+<section id="questions" class="section" aria-labelledby="questions-h">
+<div class="wrap split">
+<h2 id="questions-h">Questions</h2>
+<div class="qa">
+<h3>Who is this, and why did you message me?</h3>
+<p>Elitrove is an ad agency run by Simon, not a customer asking for a quote. Elitrove looks for local service businesses on Instagram and messages some of them to offer a quick <span class="nb">10-minute</span> call. Not interested? Reply Stop once and the messages end.</p>
+<h3>How much ad budget do I need?</h3>
+<p>Most local campaigns can start at around $10 to $20 a day. You pay the ad spend straight to Meta.</p>
+<h3>Can you send the 3 sample ads first?</h3>
+<p>I show them on the call, not before. They are made for your business, and you tell me right there what fits and what does not. You decide after.</p>
+<h3>What do you need from me?</h3>
+<p>Photos of real jobs. Your service area. The jobs you want more of. Someone who answers new leads quickly. And partner access to your ad account in Meta Business settings.</p>
+<h3>Do you have results to show?</h3>
+<p>Not yet. That is why it starts with a call: you see the work and judge it before you spend anything.</p>
+<h3>Is there a contract?</h3>
+<p>No long contract. We start, look at the results together after two weeks, and decide from there.</p>
+</div>
+</div>
+</section>
+<section id="call" class="band" aria-labelledby="call-h">
+<div id="contact" class="anchor"></div>
+<div class="wrap call-grid">
+<div class="call-intro">
+<h2 id="call-h">Book a call</h2>
+<p class="lead">Pick a day and a time for a quick <span class="nb">10-minute</span> call. The call is on Google Meet: you tap the call link we send. You see 3 sample ads and decide after.</p>
+</div>
+<div id="call-stage" class="slip call-stage">
+<p class="slip-title">Call request</p>
+<div id="call-fallback" class="flow">
+<p>Set up your call by Instagram message or by email.</p>
+<a class="btn btn-primary" href="https://ig.me/m/elitrove">Message @elitrove on Instagram</a>
+<p>Did we message you on Instagram? Just send CALL to @elitrove and we will find a time.</p>
+<p>Email: <span class="copyable">elitrovee@gmail.com</span></p>
+<a class="link-quiet" href="mailto:elitrovee@gmail.com?subject=Call%20request%3A%20time%20not%20picked">Email a call request</a>
+<p>This is a request, not a confirmed booking. We confirm by Instagram DM or email and send the call link.</p>
+</div>
+<div id="call-request" hidden data-email="elitrovee@gmail.com" data-sent-from="elitrove.github.io" data-base-tz="Europe/Bratislava" data-first-start="16:00" data-last-start="22:30" data-slot-minutes="30" data-request-tz="America/Chicago" data-request-tz-label="Central Time" data-notice-hours="18" data-weekdays="1,2,3,4,5" data-weekdays-ahead="10" data-earliest-local="07:00" data-blocked-dates="" data-field-limit="80">
+<script id="call-messages" type="application/json">{"call.time.zone":"Times are shown in your time ({zone}).","call.time.zone.fallback":"We could not read your time zone. Times are shown in Central Time.","call.slip.empty":"Pick a day and a time. Your request line shows here.","call.slip.why":"The line says Central Time so we read every request the same way. Your own time is right under it.","call.status.day":"{day}: {count} times. Pick a time.","call.status.day.one":"{day}: 1 time. Pick a time.","call.status.day.none":"No times left on {day}. Pick another day.","call.status.time":"Selected: {when} your time. Your request line is ready below.","call.stale":"That time is no longer open. Pick another time.","call.ig.copied":"Copied. Now go to our Instagram chat, paste it and tap Send. Close this page to get back there, or tap Open our Instagram chat.","call.ig.copyfail":"Copy did not work here. The text below is selected. Press and hold it to copy, or type the line by hand.","call.ig.needtime":"Pick a day and a time first. Or just send CALL to @elitrove.","call.email.needtime":"Pick a day and a time first.","call.email.needname":"Enter your first name.","call.email.opened":"Your email app should open with the request filled in. Tap Send there. Nothing opened? Copy the address below and email the request line yourself.","call.email.addrcopied":"Email address copied.","call.email.addrfail":"Copy did not work here. The address is elitrovee@gmail.com.","call.email.help":"Email app not opening? Tap the three dots at the top of this screen, then open this page in your browser and try again."}</script>
+<fieldset id="call-day-group">
+<legend>1. Pick a day</legend>
+<div id="call-days" class="days"></div>
+</fieldset>
+<fieldset id="call-time-group">
+<legend>2. Pick a time</legend>
+<p id="call-zone" class="hint"></p>
+<div id="call-times" class="times"></div>
+<p id="call-nofit" class="hint">No time fits? Send CALL to @elitrove and we will find a time.</p>
+</fieldset>
+<p id="call-pick-status" class="status" role="status"></p>
+<div class="slip-send">
+<h3 id="call-send-h">3. Send your request</h3>
+<div id="call-text" class="request-text" data-empty="true">
+<div id="call-line" class="request-line"></div>
+<div id="call-mytime" class="request-mytime"></div>
+</div>
+<p id="call-line-hint" class="hint">Pick a day and a time. Your request line shows here.</p>
+<p id="call-already" class="note-box">Already chatting with us? Close this page and reply with the line above, or just send CALL.</p>
+<p class="send-lead">Send it one way, not both: Instagram or email.</p>
+<div id="call-routes" class="routes">
+<div id="route-ig" class="route">
+<h4>On Instagram</h4>
+<button id="call-copy" class="btn btn-primary" type="button">Copy my request</button>
+<p id="call-ig-status" class="status" role="status"></p>
+<label for="call-box" hidden>Your request, ready to copy</label>
+<textarea id="call-box" readonly rows="3" hidden></textarea>
+<a id="call-chat" class="btn btn-secondary" href="https://ig.me/m/elitrove">Open our Instagram chat</a>
+</div>
+<div id="route-email" class="route">
+<h4>By email</h4>
+<label for="call-name">First name (required)</label>
+<input id="call-name" type="text" name="given-name" autocomplete="given-name" maxlength="80" required aria-describedby="call-name-error">
+<p id="call-name-error" class="field-error" hidden></p>
+<label for="call-business">Business name (optional)</label>
+<input id="call-business" type="text" name="organization" autocomplete="organization" maxlength="80">
+<a id="call-mailto" class="btn btn-secondary" href="mailto:elitrovee@gmail.com?subject=Call%20request%3A%20time%20not%20picked">Open my email app</a>
+<p id="call-email-status" class="status" role="status"></p>
+<p class="address-line"><span id="call-email-text" class="copyable">elitrovee@gmail.com</span> <button id="call-copy-email" class="btn btn-quiet" type="button">Copy email address</button></p>
+<p id="call-inapp-help" class="hint" hidden>Email app not opening? Tap the three dots at the top of this screen, then open this page in your browser and try again.</p>
+</div>
+</div>
+</div>
+<div class="slip-foot">
+<p>This is a request, not a confirmed booking. We confirm by Instagram DM or email and send the call link.</p>
+<p>This site does not store or send what you type. Your request goes out from your own email or Instagram.</p>
+<a href="/privacy/">Privacy</a>
+</div>
+</div>
+</div>
+</div>
+</section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div>
-      <span class="mark" role="img" aria-label="Elitrove">el<span class="i">ı<svg class="gem" viewBox="76 58 360 424" aria-hidden="true" focusable="false"><polygon class="g1" points="168.0,70.0 205.8,70.0 169.8,160.0 88.0,160.0"/><polygon class="g1" points="238.2,70.0 273.8,70.0 309.8,160.0 202.2,160.0"/><polygon class="g1" points="306.2,70.0 344.0,70.0 424.0,160.0 342.2,160.0"/><polygon class="g2" points="104.3,190.0 407.7,190.0 363.3,272.0 148.7,272.0"/><polygon class="g3" points="165.0,302.0 347.0,302.0 306.9,376.0 205.1,376.0"/><polygon class="g4" points="221.3,406.0 290.7,406.0 256.0,470.0"/></svg></span>trove</span>
-      <p>Facebook and Instagram ad campaigns for local service businesses.</p>
-    </div>
-    <div class="footlinks">
-      <a href="#services">Services</a>
-      <a href="#process">How it works</a>
-      <a href="https://www.instagram.com/elitrove" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://docs.google.com/document/d/1y-JPKmjZfOBtO-IfnIWAzIqock-Z5VTsFJcGVOmagig/edit" target="_blank" rel="noopener">Privacy Policy</a>
-    </div>
-    <div class="legal">Elitrove is run by Šimon Krkoška. Contact: <a href="mailto:elitrovee@gmail.com">elitrovee@gmail.com</a></div>
-    <div class="copyright">© 2026 Elitrove. Lead cost and ad budget figures on this page are general industry ranges, not our results or a guarantee. This site sets no cookies and runs no trackers.</div>
-  </div>
+<footer class="site-footer">
+<div class="wrap">
+<span class="mark" role="img" aria-label="Elitrove">el<span class="i">ı<svg class="gem" viewBox="76 58 360 424" aria-hidden="true" focusable="false"><polygon class="g1" points="168.0,70.0 205.8,70.0 169.8,160.0 88.0,160.0"/><polygon class="g1" points="238.2,70.0 273.8,70.0 309.8,160.0 202.2,160.0"/><polygon class="g1" points="306.2,70.0 344.0,70.0 424.0,160.0 342.2,160.0"/><polygon class="g2" points="104.3,190.0 407.7,190.0 363.3,272.0 148.7,272.0"/><polygon class="g3" points="165.0,302.0 347.0,302.0 306.9,376.0 205.1,376.0"/><polygon class="g4" points="221.3,406.0 290.7,406.0 256.0,470.0"/></svg></span>trove</span>
+<p>Elitrove plans, builds and runs Facebook and Instagram ad campaigns for local service businesses.</p>
+<ul class="footer-links" role="list">
+<li><a href="/privacy/">Privacy</a></li>
+<li><a href="/terms/">Terms</a></li>
+<li><a href="https://www.instagram.com/elitrove">Instagram: @elitrove</a></li>
+</ul>
+<p class="operator">Elitrove is run by Šimon Krkoška. Contact: <a href="mailto:elitrovee@gmail.com">elitrovee@gmail.com</a></p>
+<p>This site sets no cookies and runs no trackers.</p>
+<p>Elitrove is an independent agency. It is not affiliated with, endorsed by or sponsored by Meta.</p>
+</div>
 </footer>
-<script src="booking.js" defer></script>
 </body>
 </html>

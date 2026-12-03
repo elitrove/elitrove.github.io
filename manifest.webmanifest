@@ -1,0 +1,27 @@
+{
+  "name": "Elitrove",
+  "short_name": "Elitrove",
+  "description": "Elitrove plans, builds and runs Facebook and Instagram ad campaigns for local service businesses.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f5f3ec",
+  "theme_color": "#183f2a",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    },
+    {
+      "src": "/icon-mask.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ]
+}
